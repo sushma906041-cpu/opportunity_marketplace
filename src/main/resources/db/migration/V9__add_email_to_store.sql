@@ -1,0 +1,2 @@
+ALTER TABLE store
+    ADD COLUMN email VARCHAR(255);

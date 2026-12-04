@@ -144,9 +144,13 @@ public class SecurityConfig {
                         // =========================
                         // ADMIN
                         // =========================
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/admin/auth/login",
+                                "/api/admin/auth/register",
+                                "/api/admin/auth/register/staff"
+                        ).permitAll()
 
-                        .requestMatchers("/api/admin/auth")
-                        .permitAll()
 
                         .requestMatchers("/api/admin/**")
                         .hasAnyAuthority(

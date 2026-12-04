@@ -108,7 +108,7 @@ public class AdminAuthService {
 
     // registe admin
     @Transactional
-    public RegisterResponse register(RegisterRequest request) {
+    public RegisterResponse register(RegisterRequestAdmin request) {
 
         if (userRepository.existsByEmail(request.email())) {
             throw new IllegalArgumentException("Email already registered");
@@ -117,7 +117,7 @@ public class AdminAuthService {
 
         User user = new User();
 
-        user.setName(request.name().trim());
+        user.setName("owner");
         user.setEmail(request.email().trim().toLowerCase(Locale.ROOT));
         user.setPassword(passwordEncoder.encode(request.password()));
         user.setRole(Role.ADMIN);

@@ -25,7 +25,7 @@ public class AdminAuthController {
 
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> registerAdmin(
-            @RequestBody RegisterRequest request ,
+            @RequestBody RegisterRequestAdmin request ,
             @AuthenticationPrincipal UserDetails userDetails) {
 
         return ResponseEntity.status(HttpStatus.CREATED)

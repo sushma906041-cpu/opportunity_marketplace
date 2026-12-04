@@ -145,6 +145,9 @@ public class SecurityConfig {
                         // ADMIN
                         // =========================
 
+                        .requestMatchers("/api/admin/auth")
+                        .permitAll()
+
                         .requestMatchers("/api/admin/**")
                         .hasAnyAuthority(
                                 "ROLE_ADMIN",

@@ -13,30 +13,24 @@ import java.util.List;
 @Configuration
 public class CorsConfig {
 
-    @Value("${app.cors.platform-origins}")
-    private List<String> platformOrigins;
-
-    @Value("${app.cors.store-origins}")
-    private List<String> storeOrigins;
-
-    @Value("${app.cors.storefront-origins}")
-    private List<String> storefrontOrigins;
-
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        List<String> allOrigins = new ArrayList<>();
-        allOrigins.addAll(platformOrigins);
-        allOrigins.addAll(storeOrigins);
-        allOrigins.addAll(storefrontOrigins);
-
-        config.setAllowedOrigins(allOrigins);
+        // Two trusted frontend systems
+        config.setAllowedOrigins(List.of(
+                "https://jwtgreenmarket-admin.sushma906041.workers.dev",
+                "https://jwtgreenmarket.sushma906041.workers.dev"
+        ));
 
         config.setAllowedMethods(List.of(
-                "GET", "POST", "PUT", "PATCH",
-                "DELETE", "OPTIONS"
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS"
         ));
 
         config.setAllowedHeaders(List.of(

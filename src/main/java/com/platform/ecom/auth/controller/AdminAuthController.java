@@ -22,7 +22,7 @@ public class AdminAuthController {
 
     private final AdminAuthService adminAuthService;
 
-    @PreAuthorize("hasAuthority('ROLE_PLATFORM_ADMIN')")
+
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> registerAdmin(
             @RequestBody RegisterRequest request ,
@@ -40,7 +40,7 @@ public class AdminAuthController {
         return ResponseEntity.ok(adminAuthService.login(request));
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+
     @PostMapping("/register/staff")
     public ResponseEntity<UserResponse> registerStaff(
             @Valid @RequestBody RegisterRequest request,

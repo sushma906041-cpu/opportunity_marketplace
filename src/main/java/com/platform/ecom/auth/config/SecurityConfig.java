@@ -82,6 +82,8 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+
+
                         // =========================
                         // AUTHENTICATION ENDPOINTS
                         // =========================

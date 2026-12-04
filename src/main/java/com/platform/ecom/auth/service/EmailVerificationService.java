@@ -89,8 +89,6 @@ public class EmailVerificationService {
 
         tokenRepository.save(verificationToken);
 
-        //checking mail verification
-        emailService.checkMailConfiguration();
 
         emailService.sendVerificationEmail(
                 user.getEmail(),

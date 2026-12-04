@@ -1,5 +1,5 @@
 
-package main.java.com.platform.ecom.auth.entity;
+package com.platform.ecom.auth.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

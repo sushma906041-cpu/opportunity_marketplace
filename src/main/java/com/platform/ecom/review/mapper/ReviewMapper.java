@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.review.mapper;
+package com.platform.ecom.review.mapper;
 
-import main.java.com.platform.ecom.review.dto.ReviewResponseDto;
-import main.java.com.platform.ecom.review.entity.ProductReview;
+import com.platform.ecom.review.dto.ReviewResponseDto;
+import com.platform.ecom.review.entity.ProductReview;
 import org.springframework.stereotype.Component;
 
 @Component

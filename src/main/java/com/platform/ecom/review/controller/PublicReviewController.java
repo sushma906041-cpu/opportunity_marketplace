@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.review.controller;
+package com.platform.ecom.review.controller;
 
 
-import main.java.com.platform.ecom.review.dto.ReviewCreateRequestDto;
-import main.java.com.platform.ecom.review.dto.ReviewResponseDto;
-import main.java.com.platform.ecom.review.dto.ReviewSummaryResponseDto;
-import main.java.com.platform.ecom.review.dto.ReviewUpdateRequestDto;
-import main.java.com.platform.ecom.review.service.ReviewService;
+import com.platform.ecom.review.dto.ReviewCreateRequestDto;
+import com.platform.ecom.review.dto.ReviewResponseDto;
+import com.platform.ecom.review.dto.ReviewSummaryResponseDto;
+import com.platform.ecom.review.dto.ReviewUpdateRequestDto;
+import com.platform.ecom.review.service.ReviewService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;

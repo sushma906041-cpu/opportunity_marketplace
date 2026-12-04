@@ -1,17 +1,17 @@
-package main.java.com.platform.ecom.order.service;
+package com.platform.ecom.order.service;
 
 
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
-import main.java.com.platform.ecom.order.dto.*;
-import main.java.com.platform.ecom.order.entity.Order;
-import main.java.com.platform.ecom.order.entity.OrderStatus;
-import main.java.com.platform.ecom.order.entity.PaymentMethod;
-import main.java.com.platform.ecom.order.entity.PaymentStatus;
-import main.java.com.platform.ecom.order.mapper.OrderMapper;
-import main.java.com.platform.ecom.order.repository.OrderRepository;
-import main.java.com.platform.ecom.store.entity.Store;
-import main.java.com.platform.ecom.store.repository.StoreRepository;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.order.dto.*;
+import com.platform.ecom.order.entity.Order;
+import com.platform.ecom.order.entity.OrderStatus;
+import com.platform.ecom.order.entity.PaymentMethod;
+import com.platform.ecom.order.entity.PaymentStatus;
+import com.platform.ecom.order.mapper.OrderMapper;
+import com.platform.ecom.order.repository.OrderRepository;
+import com.platform.ecom.store.entity.Store;
+import com.platform.ecom.store.repository.StoreRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -90,7 +90,7 @@ public class OrderService {
                 );
 
         if (store.getStatus() !=
-                main.java.com.platform.ecom.store.entity.StoreStatus.ACTIVE) {
+                com.platform.ecom.store.entity.StoreStatus.ACTIVE) {
 
             throw new RuntimeException(
                     "Store is inactive"
@@ -216,7 +216,7 @@ public class OrderService {
         Store store = admin.getStore();
 
         if (store.getStatus() !=
-                main.java.com.platform.ecom.store.entity.StoreStatus.ACTIVE) {
+                com.platform.ecom.store.entity.StoreStatus.ACTIVE) {
 
             throw new RuntimeException(
                     "Store is inactive"

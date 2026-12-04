@@ -1,10 +1,10 @@
-package main.java.com.platform.ecom.review.repository;
+package com.platform.ecom.review.repository;
 
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.product.entity.Product;
-import main.java.com.platform.ecom.review.entity.ProductReview;
-import main.java.com.platform.ecom.review.entity.ReviewStatus;
-import main.java.com.platform.ecom.store.entity.Store;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.product.entity.Product;
+import com.platform.ecom.review.entity.ProductReview;
+import com.platform.ecom.review.entity.ReviewStatus;
+import com.platform.ecom.store.entity.Store;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -1,8 +1,8 @@
-package main.java.com.platform.ecom.order.dto;
+package com.platform.ecom.order.dto;
 
-import main.java.com.platform.ecom.order.entity.OrderStatus;
-import main.java.com.platform.ecom.order.entity.PaymentMethod;
-import main.java.com.platform.ecom.order.entity.PaymentStatus;
+import com.platform.ecom.order.entity.OrderStatus;
+import com.platform.ecom.order.entity.PaymentMethod;
+import com.platform.ecom.order.entity.PaymentStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

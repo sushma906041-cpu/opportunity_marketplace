@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.auth.config;
+package com.platform.ecom.auth.config;
 
-import main.java.com.platform.ecom.auth.security.JwtAuthenticationFilter;
-import main.java.com.platform.ecom.auth.service.CustomDetailsService;
+import com.platform.ecom.auth.security.JwtAuthenticationFilter;
+import com.platform.ecom.auth.service.CustomDetailsService;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -61,6 +61,7 @@ public class SecurityConfig {
         return new AuthService();
     }*/
 
+
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http
@@ -68,7 +69,9 @@ public class SecurityConfig {
 
         http
                 .csrf(csrf -> csrf.disable())
+
                 .cors(cors -> {})
+
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
@@ -77,9 +80,11 @@ public class SecurityConfig {
 
                 .authenticationProvider(authenticationProvider())
 
-                //Authntication part
-
                 .authorizeHttpRequests(auth -> auth
+
+                        // =========================
+                        // AUTHENTICATION ENDPOINTS
+                        // =========================
 
                         .requestMatchers(
                                 "/api/auth/register",
@@ -93,63 +98,85 @@ public class SecurityConfig {
                                 "/api/auth/reset-password"
                         ).permitAll()
 
-                        // Public store resolution and storefront endpoints
-                        .requestMatchers(
-                                "/api/public/**"
-                        ).permitAll()
 
-
-                        // Platform admin endpoints
-                        .requestMatchers(
-                                HttpMethod.POST,
-                                "/api/admin/auth/login"
-                        ).permitAll()
-
-                        // Protected platform admin APIs
-                        .requestMatchers("/api/admin/auth/**")
-                        .hasAuthority("ROLE_PLATFORM_ADMIN")
-
-                        .requestMatchers("/api/platform/**")
-                        .hasAuthority("ROLE_PLATFORM_ADMIN")
-
-                        .requestMatchers("/api/admin/**")
-                        .hasAuthority("ROLE_PLATFORM_ADMIN")
-
-
-
-
-                        // Store admin endpoints
-                                // Login must be public because the user has no JWT yet
-                                .requestMatchers(HttpMethod.POST, "/api/store-admin/auth/login")
-                                .permitAll()
-
-                     // Authenticated store admin endpoints
-                                .requestMatchers("/api/store-admin/auth/**")
-                                .hasAuthority("ROLE_STORE_ADMIN")
-
-                            // Other store admin endpoints
-                                .requestMatchers("/api/store-admin/**")
-                                .hasAuthority("ROLE_STORE_ADMIN")
-
-
-                        // Customer endpoints
-                        .requestMatchers(
-                                "/api/customer/**"
-                        ).hasAuthority("ROLE_CUSTOMER")
+                        // =========================
+                        // PUBLIC CATEGORIES
+                        // =========================
 
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/products/**"
+                                "/api/public/categories",
+                                "/api/public/categories/**"
                         ).permitAll()
 
-                        //product part
-                        .requestMatchers("/api/public/**").permitAll()
 
-                        //change password
-                        .requestMatchers("/api/auth/change-password").authenticated()
+                        // =========================
+                        // PUBLIC OPPORTUNITIES
+                        // =========================
 
-                        .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/public/opportunities",
+                                "/api/public/opportunities/**"
+                        ).permitAll()
 
+
+                        // =========================
+                        // OPPORTUNITY MEDIA
+                        // =========================
+
+                        .requestMatchers(
+                                "/api/public/opportunities/*/media",
+                                "/api/public/opportunities/*/media/*/content"
+                        ).authenticated()
+
+
+                        // =========================
+                        // SELLER
+                        // =========================
+
+                        .requestMatchers("/api/seller/**")
+                        .hasAuthority("ROLE_SELLER")
+
+
+                        // =========================
+                        // ADMIN
+                        // =========================
+
+                        .requestMatchers("/api/admin/**")
+                        .hasAnyAuthority(
+                                "ROLE_ADMIN",
+                                "ROLE_ADMIN_STAFF"
+                        )
+
+
+                        // =========================
+                        // BROKER
+                        // =========================
+
+                        .requestMatchers("/api/broker/**")
+                        .hasAuthority("ROLE_BROKER")
+
+
+                        // =========================
+                        // GREEN INVESTOR
+                        // =========================
+
+                        .requestMatchers("/api/investor/**")
+                        .hasAuthority("ROLE_GREEN_INVESTOR")
+
+
+                        // =========================
+                        // PASSWORD MANAGEMENT
+                        // =========================
+
+                        .requestMatchers("/api/auth/change-password")
+                        .authenticated()
+
+
+                        // =========================
+                        // OTHER ENDPOINTS
+                        // =========================
 
                         .anyRequest().authenticated()
                 )

@@ -1,15 +1,15 @@
 
-package main.java.com.platform.ecom.auth.service;
+package com.platform.ecom.auth.service;
 
 
 
 import lombok.RequiredArgsConstructor;
 
-import main.java.com.platform.ecom.auth.entity.PasswordResetToken;
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.repository.PasswordResetTokenRepository;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
-import main.java.com.platform.ecom.auth.security.TokenUtils;
+import com.platform.ecom.auth.entity.PasswordResetToken;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.repository.PasswordResetTokenRepository;
+import com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.auth.security.TokenUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

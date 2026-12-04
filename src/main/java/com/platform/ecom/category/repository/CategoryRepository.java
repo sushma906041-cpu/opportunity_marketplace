@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.category.repository;
+package com.platform.ecom.category.repository;
 
-import main.java.com.platform.ecom.category.entity.Category;
-import main.java.com.platform.ecom.inventory.entity.Inventory;
+import com.platform.ecom.category.entity.Category;
+import com.platform.ecom.category.entity.CategoryStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -9,27 +9,22 @@ import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category,Long> {
 
-    // Get all categories belonging to a particular store
-    List<Category> findAllByStore_IdOrderByNameAsc(Long storeId);
+    List<Category> findAllByStatusOrderByNameAsc(CategoryStatus status);
 
-    // Find a category only if it belongs to the requested store
-    Optional<Category> findByIdAndStore_Id(Long id, Long storeId);
+    Optional<Category> findByIdAndStatus(Long id, CategoryStatus status);
 
-    // Check whether a slug already exists in this store
-    boolean existsByStore_IdAndSlug(Long storeId, String slug);
+    Optional<Category> findBySlugAndStatus(String slug, CategoryStatus status);
 
-    // Check duplicate slug while excluding the category being updated
-    boolean existsByStore_IdAndSlugAndIdNot(
-            Long storeId,
-            String slug,
-            Long categoryId
-    );
+    boolean existsBySlug(String slug);
 
-    Optional<Category> findByStore_IdAndSlugAndActiveTrue(
-            Long storeId,
-            String slug
-    );
+    boolean existsBySlugAndIdNot(String slug, Long id);
 
-    // All active categories belonging to one store
-    List<Category> findAllByStore_IdAndActiveTrueOrderByNameAsc(Long storeId);
+    List<Category> findAllByCreatedBy_IdOrderByCreatedAtDesc(Long sellerId);
+
+
+    Optional<Category> findByIdAndCreatedBy_Id(Long categoryId, Long sellerId);
+
+    List<Category> findAllByStatusOrderByCreatedAtAsc(CategoryStatus status);
+
+
 }

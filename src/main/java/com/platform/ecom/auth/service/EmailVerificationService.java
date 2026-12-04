@@ -1,16 +1,16 @@
-package main.java.com.platform.ecom.auth.service;
+package com.platform.ecom.auth.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.auth.dto.AuthResponse;
-import main.java.com.platform.ecom.auth.dto.otp.APIOtpVerificationCode;
-import main.java.com.platform.ecom.auth.dto.otp.EmailForOtp;
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.entity.VerificationToken;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
-import main.java.com.platform.ecom.auth.repository.VerificationTokenRepository;
-import main.java.com.platform.ecom.auth.security.JwtService;
-import main.java.com.platform.ecom.auth.security.TokenUtils;
+import com.platform.ecom.auth.dto.AuthResponse;
+import com.platform.ecom.auth.dto.otp.APIOtpVerificationCode;
+import com.platform.ecom.auth.dto.otp.EmailForOtp;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.entity.VerificationToken;
+import com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.auth.repository.VerificationTokenRepository;
+import com.platform.ecom.auth.security.JwtService;
+import com.platform.ecom.auth.security.TokenUtils;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;

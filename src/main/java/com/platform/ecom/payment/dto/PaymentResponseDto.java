@@ -1,10 +1,10 @@
-package main.java.com.platform.ecom.payment.dto;
+package com.platform.ecom.payment.dto;
 
-import main.java.com.platform.ecom.order.entity.PaymentMethod;
-import main.java.com.platform.ecom.payment.entity.PaymentMethodType;
-import main.java.com.platform.ecom.payment.entity.PaymentProviderType;
-import main.java.com.platform.ecom.payment.entity.PaymentPurpose;
-import main.java.com.platform.ecom.payment.entity.PaymentStatus;
+import com.platform.ecom.order.entity.PaymentMethod;
+import com.platform.ecom.payment.entity.PaymentMethodType;
+import com.platform.ecom.payment.entity.PaymentProviderType;
+import com.platform.ecom.payment.entity.PaymentPurpose;
+import com.platform.ecom.payment.entity.PaymentStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

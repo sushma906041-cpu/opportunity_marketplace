@@ -1,5 +1,5 @@
 
-package main.java.com.platform.ecom.auth.security;
+package com.platform.ecom.auth.security;
 
 import org.springframework.stereotype.Component;
 

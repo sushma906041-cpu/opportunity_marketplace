@@ -12,8 +12,22 @@ target/
 !.env.example
 
 application-local.properties
-application-prod.properties
+application.properties
 application-secret.yml
+
+
+
+# Exclude modules not required in production
+/src/main/java/com/platform/ecom/cart/
+/src/main/java/com/platform/ecom/wishlist/
+/src/main/java/com/platform/ecom/payment/
+/src/main/java/com/platform/ecom/inventory/
+/src/main/java/com/platform/ecom/order/
+/src/main/java/com/platform/ecom/product/
+/src/main/java/com/platform/ecom/review/
+/src/main/java/com/platform/ecom/store/
+/src/main/java/com/platform/ecom/user/
+
 
 # Compiled files
 *.class

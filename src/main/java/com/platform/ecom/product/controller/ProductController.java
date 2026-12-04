@@ -1,12 +1,12 @@
-package main.java.com.platform.ecom.product.controller;
+package com.platform.ecom.product.controller;
 
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.product.dto.ProductRequestDto;
-import main.java.com.platform.ecom.product.dto.ProductResponseDto;
-import main.java.com.platform.ecom.product.dto.ProductUpdateDto;
-import main.java.com.platform.ecom.product.service.ProductService;
+import com.platform.ecom.product.dto.ProductRequestDto;
+import com.platform.ecom.product.dto.ProductResponseDto;
+import com.platform.ecom.product.dto.ProductUpdateDto;
+import com.platform.ecom.product.service.ProductService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

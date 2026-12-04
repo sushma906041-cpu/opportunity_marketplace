@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.user.entity;
+package com.platform.ecom.user.entity;
 
 public enum MembershipRole {
     STORE_ADMIN,

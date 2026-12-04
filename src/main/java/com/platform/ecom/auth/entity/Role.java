@@ -1,7 +1,12 @@
-package main.java.com.platform.ecom.auth.entity;
+
+package com.platform.ecom.auth.entity;
 
 public enum Role {
-    PLATFORM_ADMIN,
-    STORE_ADMIN,
-    CUSTOMER
+
+    ADMIN,
+    ADMIN_STAFF,
+    BROKER,
+    GREEN_INVESTOR,
+    SELLER
+
 }

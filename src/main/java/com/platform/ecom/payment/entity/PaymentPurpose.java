@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.payment.entity;
+package com.platform.ecom.payment.entity;
 
 public enum PaymentPurpose {
     ORDER_PAYMENT,

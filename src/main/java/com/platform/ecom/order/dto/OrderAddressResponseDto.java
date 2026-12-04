@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.order.dto;
+package com.platform.ecom.order.dto;
 
 public record OrderAddressResponseDto(
         String fullName,

@@ -1,15 +1,15 @@
-package main.java.com.platform.ecom.product.service;
+package com.platform.ecom.product.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.category.repository.CategoryRepository;
-import main.java.com.platform.ecom.product.dto.ProductFilterPublicResponseDto;
-import main.java.com.platform.ecom.product.entity.Product;
-import main.java.com.platform.ecom.product.entity.ProductImage;
-import main.java.com.platform.ecom.product.repository.ProductRepository;
-import main.java.com.platform.ecom.store.entity.Store;
-import main.java.com.platform.ecom.store.entity.StoreStatus;
-import main.java.com.platform.ecom.store.repository.StoreRepository;
+import com.platform.ecom.category.repository.CategoryRepository;
+import com.platform.ecom.product.dto.ProductFilterPublicResponseDto;
+import com.platform.ecom.product.entity.Product;
+import com.platform.ecom.product.entity.ProductImage;
+import com.platform.ecom.product.repository.ProductRepository;
+import com.platform.ecom.store.entity.Store;
+import com.platform.ecom.store.entity.StoreStatus;
+import com.platform.ecom.store.repository.StoreRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

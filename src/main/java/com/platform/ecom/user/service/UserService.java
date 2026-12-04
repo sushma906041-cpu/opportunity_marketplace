@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.user.service;
+package com.platform.ecom.user.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
-import main.java.com.platform.ecom.user.dto.UserProfileResponseDto;
-import main.java.com.platform.ecom.user.dto.UserProfileUpdateRequestDto;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.user.dto.UserProfileResponseDto;
+import com.platform.ecom.user.dto.UserProfileUpdateRequestDto;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;

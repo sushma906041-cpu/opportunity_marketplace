@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.inventory.controller;
+package com.platform.ecom.inventory.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.inventory.dto.InventoryCreateDto;
-import main.java.com.platform.ecom.inventory.dto.InventoryResponseDto;
-import main.java.com.platform.ecom.inventory.dto.StockAdjustmentDto;
-import main.java.com.platform.ecom.inventory.service.InventoryService;
+import com.platform.ecom.inventory.dto.InventoryCreateDto;
+import com.platform.ecom.inventory.dto.InventoryResponseDto;
+import com.platform.ecom.inventory.dto.StockAdjustmentDto;
+import com.platform.ecom.inventory.service.InventoryService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

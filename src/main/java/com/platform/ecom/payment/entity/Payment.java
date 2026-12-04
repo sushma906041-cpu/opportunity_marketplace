@@ -1,12 +1,12 @@
-package main.java.com.platform.ecom.payment.entity;
+package com.platform.ecom.payment.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import main.java.com.platform.ecom.order.entity.Order;
-import main.java.com.platform.ecom.order.entity.PaymentMethod;
-import main.java.com.platform.ecom.store.entity.Store;
+import com.platform.ecom.order.entity.Order;
+import com.platform.ecom.order.entity.PaymentMethod;
+import com.platform.ecom.store.entity.Store;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

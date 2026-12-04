@@ -1,16 +1,16 @@
 
-package main.java.com.platform.ecom.auth.controller;
+package com.platform.ecom.auth.controller;
 
 
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
-import main.java.com.platform.ecom.auth.dto.*;
-import main.java.com.platform.ecom.auth.dto.otp.APIOtpVerificationCode;
-import main.java.com.platform.ecom.auth.dto.otp.EmailForOtp;
-import main.java.com.platform.ecom.auth.service.EmailVerificationService;
-import main.java.com.platform.ecom.auth.service.PasswordService;
+import com.platform.ecom.auth.dto.*;
+import com.platform.ecom.auth.dto.otp.APIOtpVerificationCode;
+import com.platform.ecom.auth.dto.otp.EmailForOtp;
+import com.platform.ecom.auth.service.EmailVerificationService;
+import com.platform.ecom.auth.service.PasswordService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -29,7 +29,7 @@ public class AccountSecurityController {
        @Valid @RequestBody ResendVerificationRequest request
     ){
 
-        emailVerificationService.sendVerificationLink(request.getEmail());
+        emailVerificationService.sendVerificationLink(request.email());
        return ResponseEntity.ok(
                new ApiMessageResponse(
                        "If the account requires verification, an email will be sent"
@@ -76,7 +76,7 @@ public class AccountSecurityController {
             @Valid @RequestBody ResendVerificationRequest request) {
 
         emailVerificationService.resendVerificationEmail(
-                request.getEmail()
+                request.email()
         );
 
         return ResponseEntity.ok(
@@ -92,7 +92,7 @@ public class AccountSecurityController {
             @RequestBody ResendVerificationRequest request) {
 
         emailVerificationService.resendVerificationOtpEmail(
-                request.getEmail()
+                request.email()
         );
 
         return ResponseEntity.ok(
@@ -106,7 +106,7 @@ public class AccountSecurityController {
     public ResponseEntity<ApiMessageResponse> forgotPassword(
             @Valid @RequestBody ForgetPasswordRequest request) {
 
-        passwordService.forgotPassword(request.getEmail());
+        passwordService.forgotPassword(request.email());
 
         return ResponseEntity.ok(
                 new ApiMessageResponse(
@@ -121,8 +121,8 @@ public class AccountSecurityController {
             @Valid @RequestBody ResetPasswordRequest request) {
 
         passwordService.resetPassword(
-                request.getToken(),
-                request.getNewPassword()
+                request.token(),
+                request.newPassword()
         );
 
         return ResponseEntity.ok(
@@ -138,8 +138,8 @@ public class AccountSecurityController {
 
         passwordService.changePassword(
                 authentication.getName(),
-                request.getCurrentPassword(),
-                request.getNewPassword()
+                request.currentPassword(),
+                request.newPassword()
         );
 
         return ResponseEntity.ok(

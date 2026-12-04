@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.user.dto;
+package com.platform.ecom.user.dto;
 
 public record CustomerIdentityResponseDto(
         Long membershipId,

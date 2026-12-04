@@ -1,12 +1,8 @@
 
-package main.java.com.platform.ecom.auth.dto;
+package com.platform.ecom.auth.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
 
-@Getter
-@AllArgsConstructor
-public class ApiMessageResponse {
 
-    private String message;
-}
+public record ApiMessageResponse (
+        String message
+){}

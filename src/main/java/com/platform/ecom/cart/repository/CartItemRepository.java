@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.cart.repository;
+package com.platform.ecom.cart.repository;
 
-import main.java.com.platform.ecom.cart.entity.Cart;
-import main.java.com.platform.ecom.cart.entity.CartItem;
+import com.platform.ecom.cart.entity.Cart;
+import com.platform.ecom.cart.entity.CartItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

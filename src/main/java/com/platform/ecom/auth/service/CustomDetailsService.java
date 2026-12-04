@@ -1,6 +1,6 @@
-package main.java.com.platform.ecom.auth.service;
+package com.platform.ecom.auth.service;
 
-import main.java.com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.auth.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -20,7 +20,7 @@ public class CustomDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
-        main.java.com.platform.ecom.auth.entity.User user = userRepository.findByEmail(email)
+        com.platform.ecom.auth.entity.User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new UsernameNotFoundException(
                                 "User not found with email: " + email

@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.auth.dto.otp;
+package com.platform.ecom.auth.dto.otp;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

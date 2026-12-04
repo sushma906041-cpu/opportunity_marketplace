@@ -1,8 +1,8 @@
-package main.java.com.platform.ecom.user.entity;
+package com.platform.ecom.user.entity;
 
 import jakarta.persistence.*;
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.store.entity.Store;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.store.entity.Store;
 
 import java.time.LocalDateTime;
 

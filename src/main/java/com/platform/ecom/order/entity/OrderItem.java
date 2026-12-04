@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.order.entity;
+package com.platform.ecom.order.entity;
 
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import main.java.com.platform.ecom.product.entity.Product;
+import com.platform.ecom.product.entity.Product;
 
 import java.math.BigDecimal;
 

@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.product.entity;
+package com.platform.ecom.product.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

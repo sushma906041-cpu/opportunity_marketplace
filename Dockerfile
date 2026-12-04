@@ -1,31 +1,30 @@
-
-# ==========================================
-# Stage 1: Build application with Maven
-# ==========================================
-
-FROM maven:3.10.2-eclipse-temurin-25 AS build
+# Stage 1: Build the Spring Boot application
+FROM maven:3.9-eclipse-temurin-26 AS build
 
 WORKDIR /app
 
+# Copy Maven configuration and source code
 COPY pom.xml .
-
 COPY src ./src
 
-RUN mvn -B -DskipTests package
+# Build the executable Spring Boot JAR
+RUN mvn -B -DskipTests clean package \
+    && JAR_FILE=$(find target -maxdepth 1 -type f -name "*.jar" ! -name "*.jar.original" | head -n 1) \
+    && test -n "$JAR_FILE" \
+    && cp "$JAR_FILE" /app/app.jar
 
-# ==========================================
-# Stage 2: Production runtime
-# ==========================================
 
-FROM eclipse-temurin:25-jre-jammy
+# Stage 2: Run the application
+FROM eclipse-temurin:26-jre
 
 WORKDIR /app
 
-COPY --from=build /app/target/ecom-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=build /app/app.jar app.jar
 
+# Spring Boot application port
+EXPOSE 8080
+
+# Activate application-prod.properties
 ENV SPRING_PROFILES_ACTIVE=prod
-ENV PORT=10000
 
-EXPOSE 10000
-
-ENTRYPOINT ["sh", "-c", "java -Dserver.port=${PORT} -jar app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

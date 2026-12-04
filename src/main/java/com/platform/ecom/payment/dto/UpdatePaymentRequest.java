@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.payment.dto;
+package com.platform.ecom.payment.dto;
 
 import jakarta.validation.constraints.NotNull;
-import main.java.com.platform.ecom.order.entity.PaymentStatus;
+import com.platform.ecom.order.entity.PaymentStatus;
 
 public class UpdatePaymentRequest {
     @NotNull

@@ -1,29 +1,13 @@
-package main.java.com.platform.ecom.auth.dto;
-
-import lombok.Setter;
-
-@Setter
-public class UserResponse {
-    private Long id;
-    private String name;
-    private String email;
+package com.platform.ecom.auth.dto;
 
 
-    public UserResponse(Long id, String name, String email) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-    }
+import com.platform.ecom.auth.entity.Role;
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
+public record UserResponse (
+        Long id,
+        String name,
+        String email,
+        Role role,
+        boolean emailVerified
+) {
 }

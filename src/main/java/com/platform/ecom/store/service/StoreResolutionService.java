@@ -1,10 +1,10 @@
-package main.java.com.platform.ecom.store.service;
+package com.platform.ecom.store.service;
 
 import jakarta.persistence.EntityNotFoundException;
-import main.java.com.platform.ecom.store.dto.StorePublicResponseDto;
-import main.java.com.platform.ecom.store.entity.Store;
-import main.java.com.platform.ecom.store.entity.StoreStatus;
-import main.java.com.platform.ecom.store.repository.StoreRepository;
+import com.platform.ecom.store.dto.StorePublicResponseDto;
+import com.platform.ecom.store.entity.Store;
+import com.platform.ecom.store.entity.StoreStatus;
+import com.platform.ecom.store.repository.StoreRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

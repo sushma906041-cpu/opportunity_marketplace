@@ -1,10 +1,10 @@
-package main.java.com.platform.ecom.order.controller;
+package com.platform.ecom.order.controller;
 
-import main.java.com.platform.ecom.order.dto.*;
-import main.java.com.platform.ecom.order.entity.OrderStatus;
-import main.java.com.platform.ecom.order.entity.PaymentMethod;
-import main.java.com.platform.ecom.order.entity.PaymentStatus;
-import main.java.com.platform.ecom.order.service.OrderService;
+import com.platform.ecom.order.dto.*;
+import com.platform.ecom.order.entity.OrderStatus;
+import com.platform.ecom.order.entity.PaymentMethod;
+import com.platform.ecom.order.entity.PaymentStatus;
+import com.platform.ecom.order.service.OrderService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;

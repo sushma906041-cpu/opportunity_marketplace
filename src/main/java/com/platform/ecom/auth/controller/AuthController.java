@@ -1,9 +1,9 @@
-package main.java.com.platform.ecom.auth.controller;
+package com.platform.ecom.auth.controller;
 
 
 import jakarta.validation.Valid;
-import main.java.com.platform.ecom.auth.dto.*;
-import main.java.com.platform.ecom.auth.service.AuthService;
+import com.platform.ecom.auth.dto.*;
+import com.platform.ecom.auth.service.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -53,13 +53,4 @@ public class AuthController {
         );
     }
 
-    // Admin registration (only retain if this is your intended design)
-    @PostMapping("/admin/register")
-    public ResponseEntity<AuthResponse> registerAdmin(
-            @Valid @RequestBody RegisterRequest request) {
-
-        return ResponseEntity.ok(
-                authService.registerAdmin(request)
-        );
-    }
 }

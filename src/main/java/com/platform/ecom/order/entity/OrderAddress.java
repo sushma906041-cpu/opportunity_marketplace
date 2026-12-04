@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.order.entity;
+package com.platform.ecom.order.entity;
 
 
 import jakarta.persistence.*;

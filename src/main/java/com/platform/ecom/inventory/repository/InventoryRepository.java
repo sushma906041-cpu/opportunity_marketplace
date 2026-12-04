@@ -1,8 +1,8 @@
-package main.java.com.platform.ecom.inventory.repository;
+package com.platform.ecom.inventory.repository;
 
 import jakarta.persistence.LockModeType;
-import main.java.com.platform.ecom.inventory.entity.Inventory;
-import main.java.com.platform.ecom.store.entity.StoreStatus;
+import com.platform.ecom.inventory.entity.Inventory;
+import com.platform.ecom.store.entity.StoreStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;

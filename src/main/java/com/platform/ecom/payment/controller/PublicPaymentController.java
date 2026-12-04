@@ -1,13 +1,13 @@
-package main.java.com.platform.ecom.payment.controller;
+package com.platform.ecom.payment.controller;
 
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.payment.dto.CreatePaymentRequest;
-import main.java.com.platform.ecom.payment.dto.PaymentResponseDto;
-import main.java.com.platform.ecom.payment.dto.PublicPaymentOptionsDto;
-import main.java.com.platform.ecom.payment.service.PaymentService;
-import main.java.com.platform.ecom.payment.service.SimplePaymentService;
+import com.platform.ecom.payment.dto.CreatePaymentRequest;
+import com.platform.ecom.payment.dto.PaymentResponseDto;
+import com.platform.ecom.payment.dto.PublicPaymentOptionsDto;
+import com.platform.ecom.payment.service.PaymentService;
+import com.platform.ecom.payment.service.SimplePaymentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

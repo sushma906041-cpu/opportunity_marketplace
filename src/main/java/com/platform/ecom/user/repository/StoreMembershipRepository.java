@@ -1,6 +1,6 @@
-package main.java.com.platform.ecom.user.repository;
+package com.platform.ecom.user.repository;
 
-import main.java.com.platform.ecom.user.entity.StoreMembership;
+import com.platform.ecom.user.entity.StoreMembership;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

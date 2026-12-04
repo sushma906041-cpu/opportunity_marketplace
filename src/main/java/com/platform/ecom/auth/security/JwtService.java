@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.auth.security;
+package com.platform.ecom.auth.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

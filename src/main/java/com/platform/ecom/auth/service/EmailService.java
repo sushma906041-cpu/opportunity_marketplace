@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.auth.service;
+package com.platform.ecom.auth.service;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;

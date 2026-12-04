@@ -1,16 +1,16 @@
-package main.java.com.platform.ecom.order.service;
+package com.platform.ecom.order.service;
 
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.cart.entity.Cart;
-import main.java.com.platform.ecom.cart.entity.CartItem;
-import main.java.com.platform.ecom.cart.repository.CartRepository;
-import main.java.com.platform.ecom.inventory.entity.Inventory;
-import main.java.com.platform.ecom.inventory.repository.InventoryRepository;
-import main.java.com.platform.ecom.order.dto.*;
-import main.java.com.platform.ecom.order.entity.*;
-import main.java.com.platform.ecom.order.mapper.OrderMapper;
-import main.java.com.platform.ecom.order.repository.OrderRepository;
-import main.java.com.platform.ecom.store.entity.Store;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.cart.entity.Cart;
+import com.platform.ecom.cart.entity.CartItem;
+import com.platform.ecom.cart.repository.CartRepository;
+import com.platform.ecom.inventory.entity.Inventory;
+import com.platform.ecom.inventory.repository.InventoryRepository;
+import com.platform.ecom.order.dto.*;
+import com.platform.ecom.order.entity.*;
+import com.platform.ecom.order.mapper.OrderMapper;
+import com.platform.ecom.order.repository.OrderRepository;
+import com.platform.ecom.store.entity.Store;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

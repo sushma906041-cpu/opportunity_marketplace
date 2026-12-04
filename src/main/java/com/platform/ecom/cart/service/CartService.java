@@ -1,22 +1,22 @@
-package main.java.com.platform.ecom.cart.service;
+package com.platform.ecom.cart.service;
 
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
-import main.java.com.platform.ecom.cart.dto.CartItemRequestDto;
-import main.java.com.platform.ecom.cart.dto.CartItemResponseDto;
-import main.java.com.platform.ecom.cart.dto.CartItemUpdateDto;
-import main.java.com.platform.ecom.cart.dto.CartResponseDto;
-import main.java.com.platform.ecom.cart.entity.Cart;
-import main.java.com.platform.ecom.cart.entity.CartItem;
-import main.java.com.platform.ecom.cart.repository.CartItemRepository;
-import main.java.com.platform.ecom.cart.repository.CartRepository;
-import main.java.com.platform.ecom.inventory.entity.Inventory;
-import main.java.com.platform.ecom.inventory.repository.InventoryRepository;
-import main.java.com.platform.ecom.product.entity.Product;
-import main.java.com.platform.ecom.product.repository.ProductRepository;
-import main.java.com.platform.ecom.store.entity.Store;
-import main.java.com.platform.ecom.store.entity.StoreStatus;
-import main.java.com.platform.ecom.store.repository.StoreRepository;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.cart.dto.CartItemRequestDto;
+import com.platform.ecom.cart.dto.CartItemResponseDto;
+import com.platform.ecom.cart.dto.CartItemUpdateDto;
+import com.platform.ecom.cart.dto.CartResponseDto;
+import com.platform.ecom.cart.entity.Cart;
+import com.platform.ecom.cart.entity.CartItem;
+import com.platform.ecom.cart.repository.CartItemRepository;
+import com.platform.ecom.cart.repository.CartRepository;
+import com.platform.ecom.inventory.entity.Inventory;
+import com.platform.ecom.inventory.repository.InventoryRepository;
+import com.platform.ecom.product.entity.Product;
+import com.platform.ecom.product.repository.ProductRepository;
+import com.platform.ecom.store.entity.Store;
+import com.platform.ecom.store.entity.StoreStatus;
+import com.platform.ecom.store.repository.StoreRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -173,7 +173,7 @@ public class CartService {
             );
         }
 
-        main.java.com.platform.ecom.cart.entity.CartItem cartItem = cartItemRepository
+        com.platform.ecom.cart.entity.CartItem cartItem = cartItemRepository
                 .findByCartAndProductId(
                         cart,
                         product.getId()

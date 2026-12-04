@@ -1,6 +1,6 @@
-package main.java.com.platform.ecom.payment.repository;
+package com.platform.ecom.payment.repository;
 
-import main.java.com.platform.ecom.payment.entity.Payment;
+import com.platform.ecom.payment.entity.Payment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

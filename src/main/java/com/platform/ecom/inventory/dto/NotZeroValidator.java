@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.inventory.dto;
+package com.platform.ecom.inventory.dto;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;

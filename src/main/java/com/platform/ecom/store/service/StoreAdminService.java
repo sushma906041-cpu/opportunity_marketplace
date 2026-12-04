@@ -1,13 +1,13 @@
-package main.java.com.platform.ecom.store.service;
+package com.platform.ecom.store.service;
 
 
 import jakarta.persistence.EntityNotFoundException;
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
-import main.java.com.platform.ecom.store.dto.StoreResponseDto;
-import main.java.com.platform.ecom.store.dto.StoreUpdateRequestDto;
-import main.java.com.platform.ecom.store.entity.Store;
-import main.java.com.platform.ecom.store.repository.StoreRepository;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.store.dto.StoreResponseDto;
+import com.platform.ecom.store.dto.StoreUpdateRequestDto;
+import com.platform.ecom.store.entity.Store;
+import com.platform.ecom.store.repository.StoreRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

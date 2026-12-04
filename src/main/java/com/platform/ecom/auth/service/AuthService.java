@@ -1,23 +1,21 @@
 
-package main.java.com.platform.ecom.auth.service;
+package com.platform.ecom.auth.service;
 
 
-import main.java.com.platform.ecom.auth.dto.*;
-import main.java.com.platform.ecom.auth.entity.Role;
-import main.java.com.platform.ecom.auth.entity.User;
-import main.java.com.platform.ecom.auth.repository.UserRepository;
+import com.platform.ecom.auth.dto.*;
+import com.platform.ecom.auth.entity.Role;
+import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.repository.UserRepository;
 
-import main.java.com.platform.ecom.auth.security.JwtService;
-import org.springframework.security.access.AccessDeniedException;
+import com.platform.ecom.auth.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-import java.util.Optional;
+import java.util.Locale;
+
 
 @Service
 public class AuthService {
@@ -25,7 +23,6 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
-    private final CustomDetailsService customDetailsService;
     private final AuthenticationManager authenticationManager;
     private final EmailVerificationService emailVerificationService;
 
@@ -33,90 +30,104 @@ public class AuthService {
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
-            CustomDetailsService customDetailsService, AuthenticationManager authenticationManager, EmailVerificationService emailVerificationService
+            AuthenticationManager authenticationManager,
+            EmailVerificationService emailVerificationService
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
-        this.customDetailsService = customDetailsService;
         this.authenticationManager = authenticationManager;
         this.emailVerificationService = emailVerificationService;
     }
 
+    @Transactional
     public RegisterResponse register(RegisterRequest request) {
 
-        Optional<User> existingUser =
-                userRepository.findByEmail(request.getEmail());
-
-        if (existingUser.isPresent()) {
-
-            User user = existingUser.get();
-
-            if (user.isEmailVerified() && user.isEnabled()) {
-                throw new RuntimeException("Email already registered");
-            }
-
+        if (userRepository.existsByEmail(request.email())) {
+            throw new IllegalArgumentException("Email already registered");
         }
 
-        // No existing user: continue with normal registration.
+        Role role = parseMarketplaceRole(request.marketplaceRole());
+
+        if (role != Role.BROKER
+                && role != Role.GREEN_INVESTOR
+                && role != Role.SELLER) {
+            throw new IllegalArgumentException(
+                    "Invalid marketplace role"
+            );
+        }
 
         User user = new User();
 
-        user.setName(request.getName());
-        user.setEmail(request.getEmail());
-        user.setPassword(
-                passwordEncoder.encode(request.getPassword())
-        );
-
-        user.setRole(Role.CUSTOMER);
+        user.setName(request.name().trim());
+        user.setEmail(request.email().trim().toLowerCase(Locale.ROOT));
+        user.setPassword(passwordEncoder.encode(request.password()));
+        user.setRole(role);
         user.setEmailVerified(false);
-        user.setCreatedAt(LocalDateTime.now());
-        user.setUpdatedAt(LocalDateTime.now());
         user.setEnabled(false);
 
         User savedUser = userRepository.save(user);
-        //Now verify the identity
-        emailVerificationService.sendVerificationLink(savedUser.getEmail());
 
-        //also sending otp request
+        // Send one verification method initially.
+        emailVerificationService.sendVerificationLink(
+                savedUser.getEmail()
+        );
+
         emailVerificationService.sendVerificationOtp(savedUser.getEmail());
 
-
-       return  new RegisterResponse(
+        return new RegisterResponse(
                 savedUser.getId(),
                 savedUser.getName(),
                 savedUser.getEmail(),
-               "Email" +
-                       " Verification pending"
+                "Email verification pending"
         );
     }
 
+    private Role parseMarketplaceRole(String value) {
+
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Marketplace role is required"
+            );
+        }
+
+        String normalized = value.trim().toUpperCase(Locale.ROOT);
+
+        // Temporary compatibility for the old frontend value.
+        if (normalized.equals("GREEN_INVESTOR")) {
+            normalized = "GREEN_INVESTOR";
+        }
+
+        try {
+            return Role.valueOf(normalized);
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException(
+                    "Unsupported marketplace role"
+            );
+        }
+    }
+
+    @Transactional
     public AuthResponse login(LoginRequest request) {
 
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.getEmail(),
-                        request.getPassword()
+                        request.email(),
+                        request.password()
                 )
         );
 
-        User user = userRepository
-                .findByEmail(request.getEmail())
+        User user = userRepository.findByEmail(request.email())
                 .orElseThrow(() ->
-                        new RuntimeException("Invalid email or password")
+                        new IllegalArgumentException(
+                                "Invalid email or password"
+                        )
                 );
 
-        if (!user.isEnabled()) {
-            throw new RuntimeException("Account is disabled");
-        }
-
-        boolean passwordMatches = passwordEncoder.matches(
-                request.getPassword(),
-                user.getPassword()
-        );
-
-        if (!passwordMatches) {
-            throw new RuntimeException("Invalid email or password");
+        if (!user.isEnabled() || !user.isEmailVerified()) {
+            throw new IllegalStateException(
+                    "Please verify your email before logging in"
+            );
         }
 
         String token = jwtService.generateToken(user.getEmail());
@@ -131,66 +142,22 @@ public class AuthService {
         );
     }
 
+    @Transactional(readOnly = true)
     public UserResponse getCurrentUserByEmail(String email) {
 
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found")
+                        new IllegalArgumentException("User not found")
                 );
-
-
 
         return new UserResponse(
                 user.getId(),
                 user.getName(),
-                user.getEmail()
+                user.getEmail(),
+                user.getRole(),
+                user.isEmailVerified()
         );
     }
-
-    //...............................Admin..........................
-
-    public AuthResponse registerAdmin(RegisterRequest request) {
-
-        // Check whether email already exists
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists");
-        }
-
-        LocalDateTime now = LocalDateTime.now();
-
-        User admin = new User();
-
-        admin.setName(request.getName());
-        admin.setEmail(request.getEmail());
-
-        // Always encode the password
-        admin.setPassword(
-                passwordEncoder.encode(request.getPassword())
-        );
-
-        // Assign ADMIN role
-        admin.setRole(Role.STORE_ADMIN);
-
-        admin.setCreatedAt(now);
-        admin.setUpdatedAt(now);
-        admin.setEnabled(true);
-
-        // Save admin
-        User savedAdmin = userRepository.save(admin);
-
-        // Generate JWT
-        String token = jwtService.generateToken(savedAdmin.getEmail());
-
-        return new AuthResponse(
-                token,
-                "Bearer",
-                savedAdmin.getId(),
-                savedAdmin.getName(),
-                savedAdmin.getEmail(),
-                savedAdmin.getRole()
-        );
-    }
-
 
 
 }

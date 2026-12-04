@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.product.dto;
+package com.platform.ecom.product.dto;
 
 import jakarta.validation.constraints.*;
 

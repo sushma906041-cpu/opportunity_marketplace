@@ -1,14 +1,30 @@
-
-.git
-.gitignore
-.idea
-.vscode
-*.iml
+.git/
+.github/
+.idea/
+.vscode/
 
 target/
+build/
+.gradle/
+
 .env
 .env.*
 !.env.example
 
 *.log
+*.iml
+
 .DS_Store
+Thumbs.db
+
+
+
+/src/main/java/com/platform/ecom/cart/
+/src/main/java/com/platform/ecom/wishlist/
+/src/main/java/com/platform/ecom/payment/
+/src/main/java/com/platform/ecom/inventory/
+/src/main/java/com/platform/ecom/order/
+/src/main/java/com/platform/ecom/product/
+/src/main/java/com/platform/ecom/review/
+/src/main/java/com/platform/ecom/store/
+/src/main/java/com/platform/ecom/user/

@@ -1,15 +1,15 @@
-package main.java.com.platform.ecom.payment.service;
+package com.platform.ecom.payment.service;
 
 
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.order.entity.Order;
-import main.java.com.platform.ecom.order.entity.PaymentMethod;
-import main.java.com.platform.ecom.order.repository.OrderRepository;
-import main.java.com.platform.ecom.payment.dto.CreatePaymentRequest;
-import main.java.com.platform.ecom.payment.dto.PaymentResponseDto;
-import main.java.com.platform.ecom.payment.entity.Payment;
-import main.java.com.platform.ecom.payment.entity.PaymentStatus;
-import main.java.com.platform.ecom.payment.repository.PaymentRepository;
+import com.platform.ecom.order.entity.Order;
+import com.platform.ecom.order.entity.PaymentMethod;
+import com.platform.ecom.order.repository.OrderRepository;
+import com.platform.ecom.payment.dto.CreatePaymentRequest;
+import com.platform.ecom.payment.dto.PaymentResponseDto;
+import com.platform.ecom.payment.entity.Payment;
+import com.platform.ecom.payment.entity.PaymentStatus;
+import com.platform.ecom.payment.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.review.dto;
+package com.platform.ecom.review.dto;
 
 import java.time.LocalDateTime;
 

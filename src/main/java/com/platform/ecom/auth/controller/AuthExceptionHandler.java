@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.auth.controller;
+package com.platform.ecom.auth.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

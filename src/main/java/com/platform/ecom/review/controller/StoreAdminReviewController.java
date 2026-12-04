@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.review.controller;
+package com.platform.ecom.review.controller;
 
 
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.review.dto.ReviewModerationRequestDto;
-import main.java.com.platform.ecom.review.dto.ReviewResponseDto;
-import main.java.com.platform.ecom.review.entity.ReviewStatus;
-import main.java.com.platform.ecom.review.service.ReviewService;
+import com.platform.ecom.review.dto.ReviewModerationRequestDto;
+import com.platform.ecom.review.dto.ReviewResponseDto;
+import com.platform.ecom.review.entity.ReviewStatus;
+import com.platform.ecom.review.service.ReviewService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;

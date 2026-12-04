@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.cart.dto;
+package com.platform.ecom.cart.dto;
 
 import java.math.BigDecimal;
 

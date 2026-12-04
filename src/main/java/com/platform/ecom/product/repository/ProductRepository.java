@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.product.repository;
+package com.platform.ecom.product.repository;
 
-import main.java.com.platform.ecom.product.entity.Product;
-import main.java.com.platform.ecom.store.entity.Store;
+import com.platform.ecom.product.entity.Product;
+import com.platform.ecom.store.entity.Store;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

@@ -1,6 +1,6 @@
-package main.java.com.platform.ecom.store.dto;
+package com.platform.ecom.store.dto;
 
-import main.java.com.platform.ecom.store.entity.StoreStatus;
+import com.platform.ecom.store.entity.StoreStatus;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

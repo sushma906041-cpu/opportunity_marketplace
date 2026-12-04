@@ -1,10 +1,9 @@
-package test.java.com.platform.ecom;
+package com.platform.ecom;
 
-
+import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.testng.annotations.Test;
 
-@SpringBootTest
+@SpringBootTest(classes = EcomApplication.class)
 class EcomApplicationTests {
 
     @Test

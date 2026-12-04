@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.cart.controller;
+package com.platform.ecom.cart.controller;
 
 
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.cart.dto.CartItemRequestDto;
-import main.java.com.platform.ecom.cart.dto.CartItemUpdateDto;
-import main.java.com.platform.ecom.cart.dto.CartResponseDto;
-import main.java.com.platform.ecom.cart.service.CartService;
+import com.platform.ecom.cart.dto.CartItemRequestDto;
+import com.platform.ecom.cart.dto.CartItemUpdateDto;
+import com.platform.ecom.cart.dto.CartResponseDto;
+import com.platform.ecom.cart.service.CartService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;

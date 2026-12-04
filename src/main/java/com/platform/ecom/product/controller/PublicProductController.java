@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.product.controller;
+package com.platform.ecom.product.controller;
 
-import main.java.com.platform.ecom.product.dto.ProductPublicResponseDto;
-import main.java.com.platform.ecom.product.service.ProductPublicService;
+import com.platform.ecom.product.dto.ProductPublicResponseDto;
+import com.platform.ecom.product.service.ProductPublicService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

@@ -1,9 +1,9 @@
-package main.java.com.platform.ecom.order.controller;
+package com.platform.ecom.order.controller;
 
-import main.java.com.platform.ecom.order.dto.OrderCreateRequestDto;
-import main.java.com.platform.ecom.order.dto.OrderListResponseDto;
-import main.java.com.platform.ecom.order.dto.OrderResponseDto;
-import main.java.com.platform.ecom.order.service.OrderService;
+import com.platform.ecom.order.dto.OrderCreateRequestDto;
+import com.platform.ecom.order.dto.OrderListResponseDto;
+import com.platform.ecom.order.dto.OrderResponseDto;
+import com.platform.ecom.order.service.OrderService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

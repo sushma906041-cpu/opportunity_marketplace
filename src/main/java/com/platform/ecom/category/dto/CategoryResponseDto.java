@@ -1,4 +1,6 @@
-package main.java.com.platform.ecom.category.dto;
+package com.platform.ecom.category.dto;
+
+import com.platform.ecom.category.entity.CategoryStatus;
 
 import java.time.LocalDateTime;
 
@@ -7,7 +9,8 @@ public record CategoryResponseDto(
         String name,
         String slug,
         String description,
-        boolean active,
+        CategoryStatus status,
+        String rejectionReason,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {

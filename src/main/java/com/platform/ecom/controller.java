@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom;
+package com.platform.ecom;
 
 
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,10 +1,10 @@
-package main.java.com.platform.ecom.order.entity;
+package com.platform.ecom.order.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import main.java.com.platform.ecom.auth.entity.User;
+import com.platform.ecom.auth.entity.User;
 
 import java.time.LocalDateTime;
 

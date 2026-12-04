@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.order.mapper;
+package com.platform.ecom.order.mapper;
 
 
-import main.java.com.platform.ecom.order.dto.OrderItemResponseDto;
-import main.java.com.platform.ecom.order.dto.OrderListResponseDto;
-import main.java.com.platform.ecom.order.dto.OrderResponseDto;
-import main.java.com.platform.ecom.order.entity.Order;
-import main.java.com.platform.ecom.order.entity.OrderItem;
+import com.platform.ecom.order.dto.OrderItemResponseDto;
+import com.platform.ecom.order.dto.OrderListResponseDto;
+import com.platform.ecom.order.dto.OrderResponseDto;
+import com.platform.ecom.order.entity.Order;
+import com.platform.ecom.order.entity.OrderItem;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

@@ -1,8 +1,8 @@
-package main.java.com.platform.ecom.product.controller;
+package com.platform.ecom.product.controller;
 
 import lombok.RequiredArgsConstructor;
-import main.java.com.platform.ecom.product.dto.ProductFilterPublicResponseDto;
-import main.java.com.platform.ecom.product.service.ProductFilterPublicService;
+import com.platform.ecom.product.dto.ProductFilterPublicResponseDto;
+import com.platform.ecom.product.service.ProductFilterPublicService;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;

@@ -1,11 +1,11 @@
-package main.java.com.platform.ecom.store.controller;
+package com.platform.ecom.store.controller;
 
 import jakarta.validation.Valid;
-import main.java.com.platform.ecom.store.dto.StoreResponseDto;
-import main.java.com.platform.ecom.store.dto.StoreStatusUpdateDto;
-import main.java.com.platform.ecom.store.dto.StoreUpdateRequestDto;
-import main.java.com.platform.ecom.store.service.StoreService;
-import main.java.com.platform.ecom.store.dto.StoreCreateRequestDto;
+import com.platform.ecom.store.dto.StoreResponseDto;
+import com.platform.ecom.store.dto.StoreStatusUpdateDto;
+import com.platform.ecom.store.dto.StoreUpdateRequestDto;
+import com.platform.ecom.store.service.StoreService;
+import com.platform.ecom.store.dto.StoreCreateRequestDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

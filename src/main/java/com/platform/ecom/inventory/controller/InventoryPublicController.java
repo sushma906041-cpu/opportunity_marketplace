@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.inventory.controller;
+package com.platform.ecom.inventory.controller;
 
-import main.java.com.platform.ecom.inventory.dto.InventoryPublicResponseDto;
-import main.java.com.platform.ecom.inventory.service.InventoryPublicService;
+import com.platform.ecom.inventory.dto.InventoryPublicResponseDto;
+import com.platform.ecom.inventory.service.InventoryPublicService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

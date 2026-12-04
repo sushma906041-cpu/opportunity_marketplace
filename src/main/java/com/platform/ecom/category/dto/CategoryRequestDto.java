@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.category.dto;
+package com.platform.ecom.category.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

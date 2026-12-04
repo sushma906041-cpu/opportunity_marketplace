@@ -1,7 +1,7 @@
-package main.java.com.platform.ecom.store.controller;
+package com.platform.ecom.store.controller;
 
-import main.java.com.platform.ecom.store.dto.StorePublicResponseDto;
-import main.java.com.platform.ecom.store.service.StoreResolutionService;
+import com.platform.ecom.store.dto.StorePublicResponseDto;
+import com.platform.ecom.store.service.StoreResolutionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

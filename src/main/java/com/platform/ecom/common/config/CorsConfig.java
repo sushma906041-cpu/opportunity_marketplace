@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.common.config;
+package com.platform.ecom.common.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

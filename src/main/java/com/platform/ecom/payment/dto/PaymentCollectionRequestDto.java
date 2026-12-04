@@ -1,4 +1,4 @@
-package main.java.com.platform.ecom.payment.dto;
+package com.platform.ecom.payment.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;

@@ -2,6 +2,7 @@ package com.platform.ecom.opportunity.entity;
 
 import com.platform.ecom.auth.entity.User;
 import com.platform.ecom.category.entity.Category;
+import com.platform.ecom.website.website.entity.Website;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,14 +16,15 @@ import java.time.LocalDateTime;
         name = "opportunities",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uk_opportunity_slug",
-                        columnNames = "slug"
+                        name = "uk_opportunity_website_slug",
+                        columnNames = {"website_id", "slug"}
                 )
         },
         indexes = {
-                @Index(name = "idx_opportunity_seller", columnList = "seller_id"),
-                @Index(name = "idx_opportunity_category", columnList = "category_id"),
-                @Index(name = "idx_opportunity_status", columnList = "status")
+                @Index(name = "idx_opportunity_website", columnList = "website_id"),
+                @Index(name = "idx_opportunity_creator", columnList = "website_id, created_by"),
+                @Index(name = "idx_opportunity_category", columnList = "website_id, category_id"),
+                @Index(name = "idx_opportunity_status", columnList = "website_id, status")
         }
 )
 @Getter
@@ -34,12 +36,17 @@ public class Opportunity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Seller who owns this opportunity
+    // Website owning this opportunity
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "seller_id", nullable = false)
-    private User seller;
+    @JoinColumn(name = "website_id", nullable = false)
+    private Website website;
 
-    // Every opportunity must belong to an approved global category
+    // User who created this opportunity
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "created_by", nullable = false)
+    private User createdBy;
+
+    // Category must belong to the same website
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
@@ -87,12 +94,12 @@ public class Opportunity {
     @Column(nullable = false, length = 30)
     private OpportunityStatus status = OpportunityStatus.DRAFT;
 
-    // Records which publication route the seller selected
+    // Publication workflow selected by the creator
     @Enumerated(EnumType.STRING)
     @Column(length = 30)
     private PublicationMode publicationMode;
 
-    // Admin review information
+    // User who reviewed the opportunity
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reviewed_by")
     private User reviewedBy;

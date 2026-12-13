@@ -4,6 +4,8 @@ package com.platform.ecom.auth.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(
@@ -33,9 +35,21 @@ public class User {
     @Column(nullable = false, length = 255)
     private String password;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private Role role;
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "user_roles",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id"),
+            uniqueConstraints = {
+                    @UniqueConstraint(
+                            columnNames = {"user_id", "role_id"}
+                    )
+            }
+    )
+    private Set<Role> roles = new HashSet<>();
+
+
+    //Website field
 
     @Column(nullable = false)
     private boolean enabled = true;
@@ -74,9 +88,6 @@ public class User {
         return password;
     }
 
-    public Role getRole() {
-        return role;
-    }
 
     public boolean isEnabled() {
         return enabled;
@@ -117,9 +128,6 @@ public class User {
         this.password = password;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
-    }
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
@@ -138,6 +146,28 @@ public class User {
     }
 
 
+    //role based gtter setter
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = (roles == null)
+                ? new HashSet<>()
+                : new HashSet<>(roles);
+    }
+
+    public void addRole(Role role) {
+        if (this.roles == null) {
+            this.roles = new HashSet<>();
+        }
+
+        this.roles.add(role);
+    }
+
+    public void removeRole(Role role) {
+        this.roles.remove(role);
+    }
 
     @PrePersist
     protected void onCreate() {

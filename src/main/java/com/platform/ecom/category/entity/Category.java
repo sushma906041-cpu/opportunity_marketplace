@@ -2,6 +2,7 @@ package com.platform.ecom.category.entity;
 
 
 import com.platform.ecom.auth.entity.User;
+import com.platform.ecom.website.website.entity.Website;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,9 +15,13 @@ import java.time.LocalDateTime;
         name = "categories",
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "uk_category_slug",
-                        columnNames = "slug"
+                        name = "uk_category_website_slug",
+                        columnNames = {"website_id", "slug"}
                 )
+        },
+        indexes = {
+                @Index(name = "idx_category_website", columnList = "website_id"),
+                @Index(name = "idx_category_website_status", columnList = "website_id, status")
         }
 )
 @Getter
@@ -28,6 +33,10 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Website to which this category belongs
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "website_id", nullable = false)
+    private Website website;
 
     @Column(nullable = false, length = 100)
     private String name;
@@ -38,7 +47,7 @@ public class Category {
     @Column(length = 500)
     private String description;
 
-    // Seller who submitted this category
+    // User who submitted this category
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by", nullable = false)
     private User createdBy;
@@ -48,7 +57,7 @@ public class Category {
     @Column(nullable = false, length = 20)
     private CategoryStatus status = CategoryStatus.PENDING;
 
-    // Admin who reviewed the category
+    // User who reviewed this category
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reviewed_by")
     private User reviewedBy;

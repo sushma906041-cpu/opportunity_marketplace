@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AdminAuthController {
 
-    private final AdminAuthService adminAuthService;
+   /* private final AdminAuthService adminAuthService;
 
 
     @PostMapping("/register")
@@ -50,5 +50,5 @@ public class AdminAuthController {
                 .body(adminAuthService.registerStaff(request));
     }
 
-
+  */
 }

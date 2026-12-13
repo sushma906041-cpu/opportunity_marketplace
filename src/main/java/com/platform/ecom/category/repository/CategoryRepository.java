@@ -9,22 +9,73 @@ import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category,Long> {
 
-    List<Category> findAllByStatusOrderByNameAsc(CategoryStatus status);
-
-    Optional<Category> findByIdAndStatus(Long id, CategoryStatus status);
-
-    Optional<Category> findBySlugAndStatus(String slug, CategoryStatus status);
-
-    boolean existsBySlug(String slug);
-
-    boolean existsBySlugAndIdNot(String slug, Long id);
-
-    List<Category> findAllByCreatedBy_IdOrderByCreatedAtDesc(Long sellerId);
+    // ==========================================
+    // WEBSITE CATEGORY OPERATIONS
+    // ==========================================
 
 
-    Optional<Category> findByIdAndCreatedBy_Id(Long categoryId, Long sellerId);
+    // ==========================================
+    // SLUG VALIDATION
+    // ==========================================
 
-    List<Category> findAllByStatusOrderByCreatedAtAsc(CategoryStatus status);
+
+    Optional<Category> findByIdAndWebsite_IdAndCreatedBy_Id(
+            Long categoryId,
+            Long websiteId,
+            Long sellerId
+    );
+
+    // ==========================================
+    // ADMIN / REVIEW OPERATIONS
+    // ==========================================
+
+    List<Category> findAllByWebsite_IdAndStatusOrderByCreatedAtAsc(
+            Long websiteId,
+            CategoryStatus status
+    );
+
+    List<Category> findAllByWebsite_IdAndStatusInOrderByCreatedAtDesc(
+            Long websiteId,
+            List<CategoryStatus> statuses
+    );
+
+    // ??????????????????????????????????????????////
+    List<Category> findAllByWebsite_IdOrderByNameAsc(Long websiteId);
+
+    List<Category> findAllByWebsite_IdAndStatusOrderByNameAsc(
+            Long websiteId,
+            CategoryStatus status
+    );
+
+    Optional<Category> findByIdAndWebsite_Id(
+            Long categoryId,
+            Long websiteId
+    );
+
+    Optional<Category> findByIdAndWebsite_IdAndStatus(
+            Long categoryId,
+            Long websiteId,
+            CategoryStatus status
+    );
+
+    Optional<Category> findBySlugAndWebsite_IdAndStatus(
+            String slug,
+            Long websiteId,
+            CategoryStatus status
+    );
+
+    boolean existsByWebsite_IdAndSlug(Long websiteId, String slug);
+
+    boolean existsByWebsite_IdAndSlugAndIdNot(
+            Long websiteId,
+            String slug,
+            Long categoryId
+    );
+
+    List<Category> findAllByWebsite_IdAndCreatedBy_IdOrderByCreatedAtDesc(
+            Long websiteId,
+            Long userId
+    );
 
 
 }

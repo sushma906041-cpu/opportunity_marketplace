@@ -12,6 +12,7 @@ import javax.crypto.SecretKey;
 
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Map;
 
 import static java.security.KeyRep.Type.SECRET;
 
@@ -28,14 +29,17 @@ public class JwtService {
         this.expirationMillis = expirationMillis;
     }
 
-    public String generateToken(String username) {
+    public String generateToken(String username , String accountType) {
+
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("accountType", accountType);
 
         return Jwts.builder()
-                .setSubject(username)
-                .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30))
-                .addClaims(new HashMap<>())
-                .signWith(signingKey, SignatureAlgorithm.HS256)
+                .claims(claims)
+                .subject(username)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + expirationMillis))
+                .signWith(signingKey)
                 .compact();
     }
 
@@ -49,22 +53,7 @@ public class JwtService {
                 .getPayload();
     }
 
-    //check valid token
-    public boolean isTokenValid(
-            String token,
-            UserDetails userDetails
-    ) {
-        String username = extractUsername(token);
 
-        return username.equals(userDetails.getUsername())
-                && extractAllClaims(token)
-                .getExpiration()
-                .after(new Date())
-                && userDetails.isEnabled()
-                && userDetails.isCredentialsNonExpired();
-    }
-
-    //extract claims
     private Claims extractAllClaims(String token) {
         return Jwts.parser()
                 .verifyWith(signingKey)
@@ -73,13 +62,21 @@ public class JwtService {
                 .getPayload();
     }
 
-    //method to extarct username
-    public String extractUsername(String token){
-        return verifySignatureAndExtractClaims(token).getSubject();
+
+    public String extractUsername(String token) {
+        return extractAllClaims(token).getSubject();
     }
 
-    //getExpiration
-    public Date getExpiration(String token){
-        return verifySignatureAndExtractClaims(token).getExpiration();
+    public String extractAccountType(String token) {
+        return extractAllClaims(token).get("accountType", String.class);
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+        Claims claims = extractAllClaims(token);
+
+        return claims.getSubject().equals(userDetails.getUsername())
+                && claims.getExpiration().after(new Date())
+                && userDetails.isEnabled()
+                && userDetails.isCredentialsNonExpired();
     }
 }

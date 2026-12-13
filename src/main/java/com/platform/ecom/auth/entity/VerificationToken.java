@@ -1,6 +1,7 @@
 
 package com.platform.ecom.auth.entity;
 
+import com.platform.ecom.website.website.entity.WebsiteUser;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -39,6 +40,10 @@ public class VerificationToken {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "website_user_id")
+    private WebsiteUser websiteUser;
 
     @Column(nullable = false)
     private LocalDateTime expiresAt;

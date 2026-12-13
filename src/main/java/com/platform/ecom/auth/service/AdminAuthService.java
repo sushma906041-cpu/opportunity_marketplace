@@ -16,7 +16,7 @@ import java.util.Locale;
 @Service
 @Transactional(readOnly = true)
 public class AdminAuthService {
-
+/*
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
@@ -139,5 +139,5 @@ public class AdminAuthService {
                 savedUser.getEmail(),
                 "Email verification pending"
         );
-    }
+    }  */
 }

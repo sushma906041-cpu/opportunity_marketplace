@@ -3,6 +3,8 @@ package com.platform.ecom.auth.controller;
 
 
 
+import com.platform.ecom.website.website_api_credential.security.WebsiteApiKeyFilter;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -24,27 +26,43 @@ public class AccountSecurityController {
     private final PasswordService passwordService;
 
    //send the verification link we will send the link to email
-    @PostMapping("/send-verification")
-    public ResponseEntity<ApiMessageResponse> EmailVerificationRequest(
-       @Valid @RequestBody ResendVerificationRequest request
-    ){
+   private Long getWebsiteId(HttpServletRequest request) {
 
-        emailVerificationService.sendVerificationLink(request.email());
-       return ResponseEntity.ok(
-               new ApiMessageResponse(
-                       "If the account requires verification, an email will be sent"
-               )
+       Long websiteId = (Long) request.getAttribute(
+               WebsiteApiKeyFilter.WEBSITE_ID_ATTRIBUTE
        );
+
+       if (websiteId == null) {
+           throw new IllegalStateException(
+                   "Website API credential is required"
+           );
+       }
+
+       return websiteId;
+   }
+
+    // Send verification link
+    @PostMapping("/send-verification")
+    public ResponseEntity<ApiMessageResponse> emailVerificationRequest(
+            @Valid @RequestBody ResendVerificationRequest request,
+            HttpServletRequest httpRequest) {
+
+        Long websiteId = getWebsiteId(httpRequest);
+
+        emailVerificationService.sendVerificationLink(
+                request.email(),
+                websiteId
+        );
+
+        return ResponseEntity.ok(
+                new ApiMessageResponse(
+                        "If the account requires verification, an email will be sent"
+                )
+        );
     }
 
-
-
-    //send the verification code
-   //    @PostMapping("/send-otp")
-
-
-
-    // 3. Verify using email link
+    // Verify using email link.
+    // Website identity must be obtained from the secure token.
     @GetMapping("/verify-email")
     public ResponseEntity<ApiMessageResponse> verifyEmail(
             @RequestParam String token) {
@@ -56,27 +74,34 @@ public class AccountSecurityController {
         );
     }
 
-
-    // 4. Verify using OTP
+    // Verify using OTP
     @PostMapping("/verify-otp")
     public ResponseEntity<AuthResponse> verifyEmailUsingOtp(
-            @RequestBody APIOtpVerificationCode otpCode) {
+            @Valid @RequestBody APIOtpVerificationCode otpCode,
+            HttpServletRequest httpRequest) {
 
-        AuthResponse verification =emailVerificationService.verifyEmailUsingOtp(otpCode);
+        Long websiteId = getWebsiteId(httpRequest);
 
-        return ResponseEntity.ok(
-                verification
-        );
+        AuthResponse verification =
+                emailVerificationService.verifyEmailUsingOtp(
+                        otpCode,
+                        websiteId
+                );
+
+        return ResponseEntity.ok(verification);
     }
 
-
-    // 2. Resend verification email
+    // Resend verification email
     @PostMapping("/resend-verification")
     public ResponseEntity<ApiMessageResponse> resendVerification(
-            @Valid @RequestBody ResendVerificationRequest request) {
+            @Valid @RequestBody ResendVerificationRequest request,
+            HttpServletRequest httpRequest) {
+
+        Long websiteId = getWebsiteId(httpRequest);
 
         emailVerificationService.resendVerificationEmail(
-                request.email()
+                request.email(),
+                websiteId
         );
 
         return ResponseEntity.ok(
@@ -86,22 +111,25 @@ public class AccountSecurityController {
         );
     }
 
-    //Resend the verification otp
+    // Resend OTP
     @PostMapping("/resend-otp")
     public ResponseEntity<ApiMessageResponse> sendEmailOtp(
-            @RequestBody ResendVerificationRequest request) {
+            @Valid @RequestBody ResendVerificationRequest request,
+            HttpServletRequest httpRequest) {
+
+        Long websiteId = getWebsiteId(httpRequest);
 
         emailVerificationService.resendVerificationOtpEmail(
-                request.email()
+                request.email(),
+                websiteId
         );
 
         return ResponseEntity.ok(
-                new ApiMessageResponse("OTP sent successfully")
+                new ApiMessageResponse("If verification is required, an OTP will be sent")
         );
-
     }
 
-    // 3. Forgot password
+    // Forgot password: global account operation
     @PostMapping("/forgot-password")
     public ResponseEntity<ApiMessageResponse> forgotPassword(
             @Valid @RequestBody ForgetPasswordRequest request) {
@@ -115,7 +143,7 @@ public class AccountSecurityController {
         );
     }
 
-    // 4. Reset password
+    // Reset password: global account operation
     @PostMapping("/reset-password")
     public ResponseEntity<ApiMessageResponse> resetPassword(
             @Valid @RequestBody ResetPasswordRequest request) {
@@ -130,7 +158,7 @@ public class AccountSecurityController {
         );
     }
 
-    // 5. Change password using link
+    // Change password: global authenticated account
     @PostMapping("/change-password")
     public ResponseEntity<ApiMessageResponse> changePassword(
             @Valid @RequestBody ChangePasswordRequest request,
@@ -146,6 +174,5 @@ public class AccountSecurityController {
                 new ApiMessageResponse("Password changed successfully")
         );
     }
-
 
 }

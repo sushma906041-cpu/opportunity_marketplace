@@ -1,6 +1,8 @@
 package com.platform.ecom.auth.controller;
 
 
+import com.platform.ecom.website.website_api_credential.security.WebsiteApiKeyFilter;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import com.platform.ecom.auth.dto.*;
 import com.platform.ecom.auth.service.AuthService;
@@ -24,10 +26,21 @@ public class AuthController {
     // Customer registration
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> register(
-            @Valid @RequestBody RegisterRequest request) {
+            @Valid @RequestBody RegisterRequest registerRequest,
+            HttpServletRequest httpRequest) {
+
+        Long websiteId = (Long) httpRequest.getAttribute(
+                WebsiteApiKeyFilter.WEBSITE_ID_ATTRIBUTE
+        );
+
+        if (websiteId == null) {
+            throw new IllegalStateException(
+                    "Website API credential is required"
+            );
+        }
 
         return ResponseEntity.ok(
-                authService.register(request)
+                authService.register(registerRequest, websiteId)
         );
     }
 

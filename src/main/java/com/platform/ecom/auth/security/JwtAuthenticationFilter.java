@@ -1,5 +1,6 @@
 package com.platform.ecom.auth.security;
 
+import com.platform.ecom.platformAuth.service.AccountUserDetailsService;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -20,10 +21,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserDetailsService userDetailsService;
+    private final AccountUserDetailsService accountUserDetailsService;
 
-    public JwtAuthenticationFilter(JwtService jwtService, UserDetailsService userDetailsService) {
+    public JwtAuthenticationFilter(JwtService jwtService, UserDetailsService userDetailsService, AccountUserDetailsService accountUserDetailsService) {
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;
+        this.accountUserDetailsService = accountUserDetailsService;
     }
 
     /**
@@ -55,29 +58,29 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try{
             String email = jwtService.extractUsername(token);
+            String accountType = jwtService.extractAccountType(token);
 
-            if (email != null && SecurityContextHolder.getContext()
-                    .getAuthentication() == null){
+            if (email != null
+                    && accountType != null
+                    && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                UserDetails userDetails =
+                        accountUserDetailsService.loadUser(email, accountType);
 
-                System.out.println("========== JWT DEBUG ==========");
-                System.out.println("Authenticated email: " + userDetails.getUsername());
-                System.out.println("User enabled: " + userDetails.isEnabled());
-                System.out.println("Authorities: " + userDetails.getAuthorities());
-                System.out.println("================================");
+                if (jwtService.isTokenValid(token, userDetails)) {
 
-                if (jwtService.isTokenValid(token , userDetails) && userDetails.isEnabled()){
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     userDetails,
                                     null,
                                     userDetails.getAuthorities()
                             );
+
                     authentication.setDetails(
                             new WebAuthenticationDetailsSource()
                                     .buildDetails(request)
                     );
+
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
                 }

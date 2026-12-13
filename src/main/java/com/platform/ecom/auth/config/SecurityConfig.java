@@ -2,6 +2,7 @@ package com.platform.ecom.auth.config;
 
 import com.platform.ecom.auth.security.JwtAuthenticationFilter;
 import com.platform.ecom.auth.service.CustomDetailsService;
+import com.platform.ecom.website.website_api_credential.security.WebsiteApiKeyFilter;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,9 +14,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -27,16 +26,16 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
     private final CustomDetailsService customDetailsService;
+    private final WebsiteApiKeyFilter websiteApiKeyFilter;
+    private final PasswordEncoder passwordEncoder;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilter, CustomDetailsService customDetailsService) {
+    public SecurityConfig(JwtAuthenticationFilter jwtFilter, CustomDetailsService customDetailsService, WebsiteApiKeyFilter websiteApiKeyFilter, PasswordEncoder passwordEncoder) {
         this.jwtFilter = jwtFilter;
         this.customDetailsService = customDetailsService;
+        this.websiteApiKeyFilter = websiteApiKeyFilter;
+        this.passwordEncoder = passwordEncoder;
     }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
 
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
@@ -44,7 +43,7 @@ public class SecurityConfig {
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(customDetailsService);
 
-        provider.setPasswordEncoder(passwordEncoder());
+        provider.setPasswordEncoder(passwordEncoder);
 
         return provider;
     }
@@ -61,6 +60,16 @@ public class SecurityConfig {
         return new AuthService();
     }*/
 
+    @Bean
+    public FilterRegistrationBean<WebsiteApiKeyFilter>
+    websiteApiKeyFilterRegistration(WebsiteApiKeyFilter filter) {
+
+        FilterRegistrationBean<WebsiteApiKeyFilter> registration =
+                new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(
@@ -69,6 +78,7 @@ public class SecurityConfig {
 
         http
                 .csrf(csrf -> csrf.disable())
+
 
                 .cors(cors -> {})
 
@@ -107,9 +117,29 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 HttpMethod.GET,
+                                "/api/v1/categories/public",
+                                "/api/v1/categories/public/**",
+                                "/api/v1/opportunities/public",
+                                "/api/v1/opportunities/public/**"
+                        ).permitAll()
+
+                        .requestMatchers(
+                                HttpMethod.GET,
                                 "/api/public/categories",
                                 "/api/public/categories/**"
                         ).permitAll()
+
+                        // =========================
+                        // PUBLIC CATEGORIES
+                        // =========================
+
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/public/categories",
+                                "/api/public/categories/**"
+                        ).permitAll()
+
+
 
 
                         // =========================
@@ -133,12 +163,6 @@ public class SecurityConfig {
                         ).authenticated()
 
 
-                        // =========================
-                        // SELLER
-                        // =========================
-
-                        .requestMatchers("/api/seller/**")
-                        .hasAuthority("ROLE_SELLER")
 
 
                         // =========================
@@ -159,21 +183,28 @@ public class SecurityConfig {
                         )
 
 
-                        // =========================
-                        // BROKER
-                        // =========================
-
-                        .requestMatchers("/api/broker/**")
-                        .hasAuthority("ROLE_BROKER")
-
 
                         // =========================
-                        // GREEN INVESTOR
+                        // PLATFORM OWNER AUTHENTICATION
                         // =========================
 
-                        .requestMatchers("/api/investor/**")
-                        .hasAuthority("ROLE_GREEN_INVESTOR")
+                        .requestMatchers(
+                                "/api/v1/platform/auth/login",
+                                "/api/v1/platform/auth/verify-otp",
+                                "/api/v1/platform/auth/verify-email",
+                                "/api/v1/platform/auth/register"
+                        ).permitAll()
 
+
+                        // =========================
+                        // PLATFORM OWNER MANAGEMENT
+                        // =========================
+
+                        .requestMatchers("/api/v1/platform/auth/me")
+                        .authenticated()
+
+                        .requestMatchers("/api/v1/platform/**")
+                        .hasAuthority("ROLE_PLATFORM_OWNER")
 
                         // =========================
                         // PASSWORD MANAGEMENT
@@ -182,6 +213,38 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/change-password")
                         .authenticated()
 
+                        // =========================
+                        // WEBSITE DEVELOPER AUTHENTICATION
+                        // =========================
+
+                        .requestMatchers(
+                                "/api/v1/website-developers/auth/login",
+                                "/api/v1/website-developers/auth/verify-otp",
+                                "/api/v1/website-developers/auth/verify-email",
+                                "/api/v1/website-developers/auth/register"
+                        ).permitAll()
+
+                        // =========================
+                        // WEBSITE DEVELOPER MANAGEMENT
+                        // =========================
+
+                        .requestMatchers("/api/v1/website-developers/auth/me")
+                        .authenticated()
+
+                        .requestMatchers("/api/v1/website-developers/**")
+                        .hasAuthority("ROLE_PLATFORM_OWNER")
+
+
+                        // =============================
+                        // Website
+                        // ==============================
+                        .requestMatchers(HttpMethod.POST, "/api/v1/websites")
+                        .hasAnyRole("WEBSITE_DEVELOPER", "WEBSITE_OWNER")
+
+                        .requestMatchers(
+                                HttpMethod.PATCH,
+                                "/api/v1/websites/*/transfer-ownership"
+                        ).hasRole("WEBSITE_DEVELOPER")
 
                         // =========================
                         // OTHER ENDPOINTS
@@ -191,8 +254,12 @@ public class SecurityConfig {
                 )
 
                 .addFilterBefore(
-                        jwtFilter,
+                        websiteApiKeyFilter,
                         UsernamePasswordAuthenticationFilter.class
+                )
+                .addFilterAfter(
+                        jwtFilter,
+                        WebsiteApiKeyFilter.class
                 );
 
         return http.build();
@@ -209,4 +276,6 @@ public class SecurityConfig {
         registration.setEnabled(false);
         return registration;
     }
+
+
 }

@@ -30,7 +30,11 @@ public class CustomDetailsService implements UserDetailsService {
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPassword())
-                .roles(user.getRole().name())
+                .authorities(
+                        user.getRoles().stream()
+                                .map(role -> "ROLE_" + role.getRoleCode())
+                                .toArray(String[]::new)
+                )
                 .disabled(!user.isEnabled())
                 .accountExpired(false)
                 .accountLocked(false)

@@ -1,5 +1,7 @@
 package com.platform.ecom.auth.service;
 
+import com.platform.ecom.website.website.entity.WebsiteUser;
+import com.platform.ecom.website.website.repository.WebsiteUserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import com.platform.ecom.auth.dto.AuthResponse;
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Random;
 
@@ -28,84 +31,82 @@ public class EmailVerificationService {
     private final VerificationTokenRepository tokenRepository;
     private final EmailService emailService;
     private final JwtService jwtService;
+    private final WebsiteUserRepository websiteUserRepository;
 
-    private static final long TOKEN_EXPIRY_Minute = 10;
+    private static final long TOKEN_EXPIRY_MINUTES = 10;
 
 
-   //For new registration
+    // ---------------- SEND VERIFICATION LINK ----------------
+
     @Transactional
-    public void sendVerificationLink(String email) {
+    public void sendVerificationLink(String email, Long websiteId) {
 
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found")
-                );
+        WebsiteUser membership = getMembership(email, websiteId);
 
-        if (user.isEmailVerified() || user.isEnabled()) {
-            throw new IllegalStateException("User is already verified");
+        if (membership.isEmailVerified()) {
+            throw new IllegalStateException(
+                    "Membership email is already verified"
+            );
         }
 
-        createVerificationToken(user);
+        createVerificationToken(membership);
     }
 
-    //checking for
+    // ---------------- SEND VERIFICATION OTP ----------------
+
     @Transactional
-    public void sendVerificationOtp(String email) {
+    public void sendVerificationOtp(String email, Long websiteId) {
 
-        User user = userRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("User not found")
-                );
+        WebsiteUser membership = getMembership(email, websiteId);
 
-        if (user.isEmailVerified() || user.isEnabled()) {
-            throw new IllegalStateException("User is already verified");
+        if (membership.isEmailVerified()) {
+            throw new IllegalStateException(
+                    "Membership email is already verified"
+            );
         }
 
-        createOTPRequest(user);
-
+        createOTPRequest(membership);
     }
 
+    // ---------------- CREATE LINK TOKEN ----------------
 
-
-    //Create and send verification link
     @Transactional
-    public void createVerificationToken(User user) {
+    public void createVerificationToken(WebsiteUser membership) {
 
-        System.out.println("Now verifcationtoken will generated of r user " + user.getEmail());
-
-        tokenRepository.deleteByUser(user);
+        tokenRepository.deleteByWebsiteUserAndTokenHashIsNotNull(
+                membership
+        );
 
         String rawToken = TokenUtils.generateToken();
 
         VerificationToken verificationToken = new VerificationToken();
 
-        verificationToken.setUser(user);
+        verificationToken.setUser(membership.getUser());
+        verificationToken.setWebsiteUser(membership);
         verificationToken.setTokenHash(
                 TokenUtils.hashToken(rawToken)
         );
         verificationToken.setExpiresAt(
-                LocalDateTime.now().plusMinutes(TOKEN_EXPIRY_Minute)
+                LocalDateTime.now().plusMinutes(TOKEN_EXPIRY_MINUTES)
         );
 
         tokenRepository.save(verificationToken);
 
-
         emailService.sendVerificationEmail(
-                user.getEmail(),
+                membership.getUser().getEmail(),
                 rawToken
         );
     }
 
-    //create and send otp
+    // ---------------- CREATE OTP ----------------
+
     @Transactional
-    public void createOTPRequest(User user) {
+    public void createOTPRequest(WebsiteUser membership) {
 
-        System.out.println("Now otp will generated of r user " + user);
+        tokenRepository.deleteByWebsiteUserAndOtpHashIsNotNull(
+                membership
+        );
 
-        // Remove previous verification credentials
-        tokenRepository.deleteByUser(user);
-
-        // Generate six-digit OTP
         String otp = String.format(
                 "%06d",
                 SECURE_RANDOM.nextInt(1_000_000)
@@ -113,30 +114,32 @@ public class EmailVerificationService {
 
         VerificationToken verificationToken = new VerificationToken();
 
-        verificationToken.setUser(user);
+        verificationToken.setUser(membership.getUser());
+        verificationToken.setWebsiteUser(membership);
         verificationToken.setOtpHash(
                 TokenUtils.hashToken(otp)
         );
         verificationToken.setExpiresAt(
-                LocalDateTime.now().plusMinutes(TOKEN_EXPIRY_Minute)
+                LocalDateTime.now().plusMinutes(TOKEN_EXPIRY_MINUTES)
         );
 
         tokenRepository.save(verificationToken);
 
         emailService.sendVerificationOTPToEmail(
-                user.getEmail(),
+                membership.getUser().getEmail(),
                 otp
         );
-
-
     }
 
-    //verify using email link
+    // ---------------- VERIFY EMAIL LINK ----------------
+
     @Transactional
     public void verifyEmail(String rawToken) {
 
         if (rawToken == null || rawToken.isBlank()) {
-            throw new IllegalArgumentException("Invalid verification token");
+            throw new IllegalArgumentException(
+                    "Invalid verification token"
+            );
         }
 
         String tokenHash = TokenUtils.hashToken(rawToken);
@@ -149,33 +152,26 @@ public class EmailVerificationService {
                                 )
                         );
 
-        if (verificationToken.getUsedAt() != null) {
+        validateToken(verificationToken);
+
+        WebsiteUser membership = verificationToken.getWebsiteUser();
+
+        if (membership == null) {
             throw new IllegalArgumentException(
-                    "Verification token has already been used"
+                    "This is not a website registration token"
             );
         }
 
-        if (verificationToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException(
-                    "Verification token has expired"
-            );
-        }
-
-        User user = verificationToken.getUser();
-
-        user.setEmailVerified(true);
-        user.setEnabled(true);
-
-        verificationToken.setUsedAt(LocalDateTime.now());
-
-        userRepository.save(user);
-        tokenRepository.save(verificationToken);
-
-
+        markVerified(verificationToken, membership);
     }
 
-    //Verify email using otp
-    public AuthResponse verifyEmailUsingOtp(APIOtpVerificationCode otpCode) {
+    // ---------------- VERIFY OTP ----------------
+
+    @Transactional
+    public AuthResponse verifyEmailUsingOtp(
+            APIOtpVerificationCode otpCode,
+            Long websiteId
+    ) {
 
         if (otpCode == null
                 || otpCode.email() == null
@@ -188,12 +184,18 @@ public class EmailVerificationService {
             );
         }
 
+        String email = otpCode.email()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
         String otpHash = TokenUtils.hashToken(otpCode.otp());
 
         VerificationToken verificationToken =
-                tokenRepository.findByOtpHashAndUser_Email(
+                tokenRepository
+                        .findByOtpHashAndUser_EmailAndWebsiteUser_Website_Id(
                                 otpHash,
-                                otpCode.email()
+                                email,
+                                websiteId
                         )
                         .orElseThrow(() ->
                                 new IllegalArgumentException(
@@ -201,31 +203,25 @@ public class EmailVerificationService {
                                 )
                         );
 
+        validateToken(verificationToken);
 
-        if (verificationToken.getUsedAt() != null) {
+        WebsiteUser membership = verificationToken.getWebsiteUser();
+
+        if (membership == null) {
             throw new IllegalArgumentException(
-                    "Verification code has already been used"
+                    "This is not a website registration OTP"
             );
         }
 
-        if (verificationToken.getExpiresAt().isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException(
-                    "Verification code has expired"
-            );
-        }
+        User savedUser = markVerified(
+                verificationToken,
+                membership
+        );
 
-        User user = verificationToken.getUser();
-
-        user.setEmailVerified(true);
-        user.setEnabled(true);
-
-        verificationToken.setUsedAt(LocalDateTime.now());
-
-        User savedUser = userRepository.save(user);
-        tokenRepository.save(verificationToken);
-
-        //return user credntila
-        String token = jwtService.generateToken(user.getEmail());
+        String token = jwtService.generateToken(
+                savedUser.getEmail(),
+                "USER"
+        );
 
         return new AuthResponse(
                 token,
@@ -233,36 +229,86 @@ public class EmailVerificationService {
                 savedUser.getId(),
                 savedUser.getName(),
                 savedUser.getEmail(),
-                savedUser.getRole()
+                savedUser.getRoles()
         );
-
     }
+
+    // ---------------- RESEND EMAIL ----------------
 
     @Transactional
-    public void resendVerificationEmail(String email) {
-
-      Optional<User> user = userRepository.findByEmail(email);
-
-       sendVerificationLink(email);
-
-
-
+    public void resendVerificationEmail(
+            String email,
+            Long websiteId
+    ) {
+        sendVerificationLink(email, websiteId);
     }
+
+    // ---------------- RESEND OTP ----------------
 
     @Transactional
-    public void resendVerificationOtpEmail(String email) {
-
-        System.out.println("Request is seding for otp for " + email);
-
-        userRepository.findByEmail(email);
-
-
-         sendVerificationOtp(email);
-
-
+    public void resendVerificationOtpEmail(
+            String email,
+            Long websiteId
+    ) {
+        sendVerificationOtp(email, websiteId);
     }
 
+    // ---------------- PRIVATE HELPERS ----------------
 
+    private WebsiteUser getMembership(
+            String email,
+            Long websiteId
+    ) {
+
+        String normalizedEmail = email.trim()
+                .toLowerCase(Locale.ROOT);
+
+        return websiteUserRepository
+                .findByWebsite_IdAndUser_Email(
+                        websiteId,
+                        normalizedEmail
+                )
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Website membership not found"
+                        )
+                );
+    }
+
+    private void validateToken(VerificationToken verificationToken) {
+
+        if (verificationToken.getUsedAt() != null) {
+            throw new IllegalArgumentException(
+                    "Verification credential has already been used"
+            );
+        }
+
+        if (verificationToken.getExpiresAt().isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException(
+                    "Verification credential has expired"
+            );
+        }
+    }
+
+    private User markVerified(
+            VerificationToken verificationToken,
+            WebsiteUser membership
+    ) {
+
+        User user = membership.getUser();
+
+        user.setEmailVerified(true);
+        user.setEnabled(true);
+
+        membership.setEmailVerified(true);
+
+        verificationToken.setUsedAt(LocalDateTime.now());
+
+        userRepository.save(user);
+        tokenRepository.save(verificationToken);
+
+        return user;
+    }
 
 
 }

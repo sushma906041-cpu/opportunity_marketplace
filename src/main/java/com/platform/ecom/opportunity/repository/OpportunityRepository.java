@@ -11,97 +11,101 @@ import java.util.Optional;
 
 public interface OpportunityRepository
         extends JpaRepository<Opportunity, Long> {
+    // CREATOR OPERATIONS
 
-    // ==========================================
-    // SELLER OPERATIONS
-    // ==========================================
 
-    // Get all opportunities created by a seller
-    Page<Opportunity> findAllBySeller_IdOrderByCreatedAtDesc(
-            Long sellerId,
-            Pageable pageable
-    );
-
-    // Get a seller's specific opportunity
-    Optional<Opportunity> findByIdAndSeller_Id(
+    Optional<Opportunity> findByIdAndWebsite_IdAndCreatedBy_Id(
             Long opportunityId,
-            Long sellerId
+            Long websiteId,
+            Long userId
     );
 
-    // Get seller opportunities filtered by status
-    Page<Opportunity> findAllBySeller_IdAndStatusOrderByCreatedAtDesc(
-            Long sellerId,
+    Page<Opportunity> findAllByWebsite_IdAndCreatedBy_IdAndStatusOrderByCreatedAtDesc(
+            Long websiteId,
+            Long userId,
             OpportunityStatus status,
             Pageable pageable
     );
 
-    // Count seller opportunities
-    long countBySeller_Id(Long sellerId);
+    long countByWebsite_IdAndCreatedBy_Id(
+            Long websiteId,
+            Long userId
+    );
 
-    // Count seller opportunities by status
-    long countBySeller_IdAndStatus(
-            Long sellerId,
+    long countByWebsite_IdAndCreatedBy_IdAndStatus(
+            Long websiteId,
+            Long userId,
             OpportunityStatus status
     );
 
-    // ==========================================
-    // ADMIN OPERATIONS
-    // ==========================================
+    // WEBSITE MANAGEMENT / REVIEW OPERATIONS
 
-    // Get opportunities waiting for review
-    Page<Opportunity> findAllByStatusOrderByCreatedAtAsc(
-            OpportunityStatus status,
-            Pageable pageable
-    );
 
-    // Get all opportunities of a particular status
-    List<Opportunity> findAllByStatusOrderByCreatedAtAsc(
+    List<Opportunity> findAllByWebsite_IdAndStatusOrderByCreatedAtAsc(
+            Long websiteId,
             OpportunityStatus status
     );
 
-    // Find an opportunity by ID and status
-    Optional<Opportunity> findByIdAndStatus(
+    Optional<Opportunity> findByIdAndWebsite_IdAndStatus(
             Long opportunityId,
+            Long websiteId,
             OpportunityStatus status
     );
 
-    // Count opportunities by status
-    long countByStatus(OpportunityStatus status);
-
-    // ==========================================
-    // PUBLIC / BROKER / INVESTOR OPERATIONS
-    // ==========================================
-
-    // Get published opportunities
-    Page<Opportunity> findAllByStatusOrderByPublishedAtDesc(
-            OpportunityStatus status,
-            Pageable pageable
-    );
-
-    // Find published opportunity by slug and status
-    Optional<Opportunity> findBySlugAndStatus(
-            String slug,
+    long countByWebsite_IdAndStatus(
+            Long websiteId,
             OpportunityStatus status
     );
 
-    // ==========================================
+    // PUBLIC WEBSITE OPERATIONS
+
+
     // CATEGORY OPERATIONS
-    // ==========================================
 
-    // Get opportunities belonging to a category
-    Page<Opportunity> findAllByCategory_IdAndStatusOrderByPublishedAtDesc(
+    Page<Opportunity> findAllByWebsite_IdAndCategory_IdAndStatusOrderByPublishedAtDesc(
+            Long websiteId,
             Long categoryId,
             OpportunityStatus status,
             Pageable pageable
     );
 
-    // ==========================================
     // SLUG VALIDATION
-    // ==========================================
 
-    boolean existsBySlug(String slug);
 
-    boolean existsBySlugAndIdNot(
+    // ?????????????????????????????????????????
+    Optional<Opportunity> findByIdAndWebsite_Id(
+            Long opportunityId,
+            Long websiteId
+    );
+
+    Page<Opportunity> findAllByWebsite_IdAndCreatedBy_IdOrderByCreatedAtDesc(
+            Long websiteId,
+            Long userId,
+            Pageable pageable
+    );
+
+    Page<Opportunity> findAllByWebsite_IdAndStatusOrderByCreatedAtAsc(
+            Long websiteId,
+            OpportunityStatus status,
+            Pageable pageable
+    );
+
+    Page<Opportunity> findAllByWebsite_IdAndStatusOrderByPublishedAtDesc(
+            Long websiteId,
+            OpportunityStatus status,
+            Pageable pageable
+    );
+
+    Optional<Opportunity> findByWebsite_IdAndSlugAndStatus(
+            Long websiteId,
+            String slug,
+            OpportunityStatus status
+    );
+
+    boolean existsByWebsite_IdAndSlug(Long websiteId, String slug);
+
+    boolean existsByWebsite_IdAndSlugAndIdNot(
+            Long websiteId,
             String slug,
             Long opportunityId
     );

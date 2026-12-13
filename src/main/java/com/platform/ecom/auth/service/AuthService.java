@@ -7,7 +7,14 @@ import com.platform.ecom.auth.entity.Role;
 import com.platform.ecom.auth.entity.User;
 import com.platform.ecom.auth.repository.UserRepository;
 
+import com.platform.ecom.auth.repository.role.RoleRepository;
 import com.platform.ecom.auth.security.JwtService;
+import com.platform.ecom.website.website.entity.Website;
+import com.platform.ecom.website.website.entity.WebsiteUser;
+import com.platform.ecom.website.website.entity.WebsiteUserStatus;
+import com.platform.ecom.website.website.repository.WebsiteRepository;
+import com.platform.ecom.website.website.repository.WebsiteUserRepository;
+import com.platform.ecom.website.website.service.WebsiteUserService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
+import java.util.Set;
 
 
 @Service
@@ -25,86 +33,117 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final EmailVerificationService emailVerificationService;
+    private final WebsiteRepository websiteRepository;
+    private final WebsiteUserRepository websiteUserRepository;
+    private final WebsiteUserService websiteUserService;
+    private final RoleRepository roleRepository;
 
     public AuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
             JwtService jwtService,
             AuthenticationManager authenticationManager,
-            EmailVerificationService emailVerificationService
+            EmailVerificationService emailVerificationService,
+            WebsiteRepository websiteRepository,
+            WebsiteUserRepository websiteUserRepository,
+            WebsiteUserService websiteUserService,
+            RoleRepository roleRepository
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.authenticationManager = authenticationManager;
         this.emailVerificationService = emailVerificationService;
+        this.websiteRepository = websiteRepository;
+        this.websiteUserRepository = websiteUserRepository;
+        this.websiteUserService = websiteUserService;
+        this.roleRepository = roleRepository;
     }
 
     @Transactional
-    public RegisterResponse register(RegisterRequest request) {
+    public RegisterResponse register(
+            RegisterRequest request,
+            Long websiteId
+    ) {
 
-        if (userRepository.existsByEmail(request.email())) {
-            throw new IllegalArgumentException("Email already registered");
+        String email = request.email()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        Website website = websiteRepository.findById(websiteId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Website not found")
+                );
+
+        if (request.roles() == null || request.roles().getId() == null) {
+            throw new IllegalArgumentException("A valid website role is required");
         }
 
-        Role role = parseMarketplaceRole(request.marketplaceRole());
+        // Never trust the submitted Role object itself.
+        // Load the role from the current website.
+        Role role = roleRepository.findByIdAndWebsiteId(
+                        request.roles().getId(),
+                        websiteId
+                )
+                .filter(Role::isEnabled)
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Invalid role for this website"
+                        )
+                );
 
-        if (role != Role.BROKER
-                && role != Role.GREEN_INVESTOR
-                && role != Role.SELLER) {
-            throw new IllegalArgumentException(
-                    "Invalid marketplace role"
+        // Reuse the global user if the email already exists.
+        User user = userRepository.findByEmail(email)
+                .orElseGet(() -> {
+
+                    User newUser = new User();
+
+                    newUser.setName(request.name().trim());
+                    newUser.setEmail(email);
+                    newUser.setPassword(
+                            passwordEncoder.encode(request.password())
+                    );
+                    newUser.addRole(role);
+                    newUser.setEmailVerified(false);
+                    newUser.setEnabled(false);
+
+                    return userRepository.save(newUser);
+                });
+
+        // Assign this website's role without removing existing roles.
+        // Assign this website's role without removing existing roles.
+        user.addRole(role);
+        userRepository.save(user);
+
+        WebsiteUser membership =
+                websiteUserService.createMembershipIfAbsent(website, user);
+
+        if (membership.getStatus() == WebsiteUserStatus.SUSPENDED
+                || membership.getStatus() == WebsiteUserStatus.REMOVED) {
+            throw new IllegalStateException(
+                    "This account cannot register on this website"
             );
         }
 
-        User user = new User();
+        if (membership.isEmailVerified()) {
+            return new RegisterResponse(
+                    user.getId(),
+                    user.getName(),
+                    user.getEmail(),
+                    "You are already registered on this website"
+            );
+        }
 
-        user.setName(request.name().trim());
-        user.setEmail(request.email().trim().toLowerCase(Locale.ROOT));
-        user.setPassword(passwordEncoder.encode(request.password()));
-        user.setRole(role);
-        user.setEmailVerified(false);
-        user.setEnabled(false);
-
-        User savedUser = userRepository.save(user);
-
-        // Send one verification method initially.
-        emailVerificationService.sendVerificationLink(
-                savedUser.getEmail()
-        );
-
-        emailVerificationService.sendVerificationOtp(savedUser.getEmail());
+        // Both methods create separate website-specific credentials.
+        emailVerificationService.sendVerificationLink(email, websiteId);
+        emailVerificationService.sendVerificationOtp(email, websiteId);
 
         return new RegisterResponse(
-                savedUser.getId(),
-                savedUser.getName(),
-                savedUser.getEmail(),
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
                 "Email verification pending"
         );
-    }
-
-    private Role parseMarketplaceRole(String value) {
-
-        if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Marketplace role is required"
-            );
-        }
-
-        String normalized = value.trim().toUpperCase(Locale.ROOT);
-
-        // Temporary compatibility for the old frontend value.
-        if (normalized.equals("GREEN_INVESTOR")) {
-            normalized = "GREEN_INVESTOR";
-        }
-
-        try {
-            return Role.valueOf(normalized);
-        } catch (IllegalArgumentException exception) {
-            throw new IllegalArgumentException(
-                    "Unsupported marketplace role"
-            );
-        }
     }
 
     @Transactional
@@ -117,7 +156,9 @@ public class AuthService {
                 )
         );
 
-        User user = userRepository.findByEmail(request.email())
+        User user = userRepository.findByEmail(
+                        request.email().trim().toLowerCase(Locale.ROOT)
+                )
                 .orElseThrow(() ->
                         new IllegalArgumentException(
                                 "Invalid email or password"
@@ -130,7 +171,10 @@ public class AuthService {
             );
         }
 
-        String token = jwtService.generateToken(user.getEmail());
+        String token = jwtService.generateToken(
+                user.getEmail(),
+                "USER"
+        );
 
         return new AuthResponse(
                 token,
@@ -138,7 +182,7 @@ public class AuthService {
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRole()
+                user.getRoles()
         );
     }
 
@@ -154,7 +198,7 @@ public class AuthService {
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRole(),
+                user.getRoles(),
                 user.isEmailVerified()
         );
     }

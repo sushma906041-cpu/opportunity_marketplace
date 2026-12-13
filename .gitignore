@@ -18,7 +18,7 @@ application-secret.yml
 
 
 # Exclude modules not required in production
-/src/main/java/com/platform/ecom/cart/
+
 /src/main/java/com/platform/ecom/wishlist/
 /src/main/java/com/platform/ecom/payment/
 /src/main/java/com/platform/ecom/inventory/

@@ -1,8 +1,6 @@
-
 package com.platform.ecom.auth.dto;
 
-import com.platform.ecom.auth.entity.Role;
-
+import com.platform.ecom.auth.dto.role.RoleResponse;
 import java.util.Set;
 
 public record AuthResponse(
@@ -11,9 +9,8 @@ public record AuthResponse(
         Long userId,
         String name,
         String email,
-        Set<Role> role
+        Set<RoleResponse> role
 ) {
-    // Backward-compatible accessor methods
     public String getToken() {
         return accessToken;
     }

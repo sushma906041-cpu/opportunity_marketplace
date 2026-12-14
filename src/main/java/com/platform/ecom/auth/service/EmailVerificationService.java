@@ -1,5 +1,6 @@
 package com.platform.ecom.auth.service;
 
+import com.platform.ecom.auth.dto.role.RoleResponse;
 import com.platform.ecom.website.website.entity.WebsiteUser;
 import com.platform.ecom.website.website.repository.WebsiteUserRepository;
 import jakarta.transaction.Transactional;
@@ -20,6 +21,8 @@ import java.time.LocalDateTime;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -223,13 +226,18 @@ public class EmailVerificationService {
                 "USER"
         );
 
+        Set<RoleResponse> roleResponses = savedUser.getRoles()
+                .stream()
+                .map(RoleResponse::from)
+                .collect(Collectors.toSet());
+
         return new AuthResponse(
                 token,
                 "Bearer",
                 savedUser.getId(),
                 savedUser.getName(),
                 savedUser.getEmail(),
-                savedUser.getRoles()
+                roleResponses
         );
     }
 

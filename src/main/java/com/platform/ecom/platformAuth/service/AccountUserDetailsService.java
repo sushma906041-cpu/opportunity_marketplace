@@ -46,7 +46,7 @@ public class AccountUserDetailsService {
 
             case "USER" ->  {
                 com.platform.ecom.auth.entity.User account =
-                        userRepository.findByEmail(email)
+                        userRepository.findWithRolesAndPermissionsByEmail(email)
                                 .orElseThrow(() ->
                                         new UsernameNotFoundException(
                                                 "User not found"

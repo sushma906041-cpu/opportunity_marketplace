@@ -3,6 +3,7 @@ package com.platform.ecom.auth.service;
 
 
 import com.platform.ecom.auth.dto.*;
+import com.platform.ecom.auth.dto.role.RoleResponse;
 import com.platform.ecom.auth.entity.Role;
 import com.platform.ecom.auth.entity.User;
 import com.platform.ecom.auth.repository.UserRepository;
@@ -23,6 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Locale;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -149,16 +151,16 @@ public class AuthService {
     @Transactional
     public AuthResponse login(LoginRequest request) {
 
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
+
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.email(),
+                        email,
                         request.password()
                 )
         );
 
-        User user = userRepository.findByEmail(
-                        request.email().trim().toLowerCase(Locale.ROOT)
-                )
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new IllegalArgumentException(
                                 "Invalid email or password"
@@ -176,13 +178,18 @@ public class AuthService {
                 "USER"
         );
 
+        Set<RoleResponse> roleResponses = user.getRoles()
+                .stream()
+                .map(RoleResponse::from)
+                .collect(Collectors.toSet());
+
         return new AuthResponse(
                 token,
                 "Bearer",
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRoles()
+                roleResponses
         );
     }
 
@@ -194,11 +201,16 @@ public class AuthService {
                         new IllegalArgumentException("User not found")
                 );
 
+        Set<RoleResponse> roleResponses = user.getRoles()
+                .stream()
+                .map(RoleResponse::from)
+                .collect(Collectors.toSet());
+
         return new UserResponse(
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
-                user.getRoles(),
+                roleResponses,
                 user.isEmailVerified()
         );
     }

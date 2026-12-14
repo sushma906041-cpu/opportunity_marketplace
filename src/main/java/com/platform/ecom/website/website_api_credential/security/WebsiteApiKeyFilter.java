@@ -26,9 +26,18 @@ public class WebsiteApiKeyFilter extends OncePerRequestFilter {
         return !(path.equals("/api/auth/register")
                 || path.equals("/api/auth/verify-email")
                 || path.equals("/api/auth/verify-otp")
-                || (path.startsWith("/api/v1/websites/")
-                && (path.contains("/categories")
-                || path.contains("/opportunities"))));
+
+                || path.equals("/api/v1/categories")
+                || path.startsWith("/api/v1/categories/")
+
+                || path.equals("/api/v1/opportunities")
+                || path.startsWith("/api/v1/opportunities/")
+
+                || path.equals("/api/v1/proposals")
+                || path.startsWith("/api/v1/proposals/")
+
+                || path.equals("/api/v1/media")
+                || path.startsWith("/api/v1/media/"));
     }
 
     @Override

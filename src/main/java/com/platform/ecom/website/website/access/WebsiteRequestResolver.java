@@ -5,14 +5,17 @@ import com.platform.ecom.website.website_api_credential.security.WebsiteApiKeyFi
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Component;
 
+import static com.platform.ecom.website.website_api_credential.security.WebsiteApiKeyFilter.WEBSITE_ID_ATTRIBUTE;
+
 @Component
 public class WebsiteRequestResolver {
 
     public Long getWebsiteId(HttpServletRequest request) {
 
         Object value = request.getAttribute(
-                WebsiteApiKeyFilter.WEBSITE_ID_ATTRIBUTE
+                WEBSITE_ID_ATTRIBUTE
         );
+
 
         if (!(value instanceof Long websiteId)) {
             throw new IllegalStateException(

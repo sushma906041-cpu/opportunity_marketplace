@@ -6,7 +6,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 
-public class AccountUserPrincipal implements UserDetails , WebsiteMemberIdentity {
+public class AccountUserPrincipal implements UserDetails , WebsiteMemberIdentity , WebsiteUserIdentity {
 
     private final Long accountId;
     private final String email;
